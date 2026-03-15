@@ -66,41 +66,125 @@ async function searchCity(browser, city) {
 
     console.log(`  Scrolled ${scrollAttempts} times to load results`);
 
-    // Extract all business cards from the results panel
-    const businessCards = await page.evaluate(() => {
-      const cards = [];
-      const feedItems = document.querySelectorAll('div[role="feed"] > div');
+    // Extract business data directly from search results
+    // This is more reliable since the data is already loaded
+    const businesses = await page.evaluate(() => {
+      const items = [];
 
-      feedItems.forEach(item => {
-        // Try to find clickable link to business
-        const linkEl = item.querySelector('a[href*="/maps/place"]');
-        if (linkEl) {
-          const href = linkEl.getAttribute('href');
-          // Extract place ID from href
-          const nameEl = item.querySelector('div[role="heading"], h3, .fontHeadlineSmall');
-          const name = nameEl ? nameEl.textContent.trim() : null;
+      // Get all the result cards
+      const feed = document.querySelector('div[role="feed"]');
+      if (!feed) return items;
 
-          if (name && href) {
-            cards.push({ name, href });
+      const allDivs = feed.querySelectorAll('div');
+
+      allDivs.forEach(div => {
+        // Look for elements with business names (usually in headings)
+        const heading = div.querySelector('[role="heading"]');
+        if (!heading) return;
+
+        const name = heading.textContent.trim();
+        if (!name || name.length < 2) return;
+
+        // Get the parent container that has all the info
+        const container = heading.closest('div[class*=""]') || div;
+        const containerText = container.innerText || '';
+
+        // Skip if already processed this business
+        if (items.find(i => i.name === name)) return;
+
+        // Find link to detail page
+        const linkEl = container.querySelector('a[href*="/maps/place"]') ||
+                       heading.closest('a[href*="/maps/place"]');
+        const detailUrl = linkEl ? linkEl.getAttribute('href') : null;
+
+        // Extract review count - look for patterns in the container text
+        let reviewCount = 0;
+
+        // Try to find review count patterns
+        // Google Maps often shows: "4.5 (123)" or "123 reviews"
+        const reviewPatterns = [
+          /\((\d{1,3}(?:,\d{3})*)\)/,  // (123) or (1,234)
+          /(\d{1,3}(?:,\d{3})*)\s*reviews?/i,  // 123 reviews
+          /(\d+)\s*review/i,
+          /·\s*(\d+)\s*reviews?/i  // Often formatted with a dot separator
+        ];
+
+        for (const pattern of reviewPatterns) {
+          const match = containerText.match(pattern);
+          if (match) {
+            const count = parseInt(match[1].replace(/,/g, ''), 10);
+            if (count > reviewCount && count < 100000) { // Sanity check
+              reviewCount = count;
+              break;
+            }
           }
         }
+
+        // Also check all spans in the container
+        if (reviewCount === 0) {
+          const spans = container.querySelectorAll('span');
+          spans.forEach(span => {
+            const text = span.textContent || '';
+            for (const pattern of reviewPatterns) {
+              const match = text.match(pattern);
+              if (match) {
+                const count = parseInt(match[1].replace(/,/g, ''), 10);
+                if (count > reviewCount && count < 100000) {
+                  reviewCount = count;
+                }
+              }
+            }
+          });
+        }
+
+        // Look for phone number
+        let phone = null;
+        const phoneMatch = containerText.match(/\(\d{3}\)\s*\d{3}-\d{4}/) ||
+                          containerText.match(/\d{3}-\d{3}-\d{4}/);
+        if (phoneMatch) {
+          phone = phoneMatch[0];
+        }
+
+        // Check for website indicator
+        let hasWebsite = false;
+        const allLinks = container.querySelectorAll('a');
+        allLinks.forEach(el => {
+          const ariaLabel = (el.getAttribute('aria-label') || '').toLowerCase();
+          const href = el.getAttribute('href') || '';
+          if (ariaLabel.includes('website') ||
+              (href.includes('http') && !href.includes('google.com') && !href.includes('maps.app.goo.gl'))) {
+            hasWebsite = true;
+          }
+        });
+
+        items.push({
+          name,
+          detailUrl,
+          reviewCount,
+          phone,
+          hasWebsite
+        });
       });
 
-      return cards.slice(0, 25);
+      return items;
     });
 
-    console.log(`  Found ${businessCards.length} business cards`);
+    // Filter to only those with >10 reviews
+    const candidates = businesses.filter(b => b.reviewCount > 10);
+    console.log(`  Found ${businesses.length} businesses, ${candidates.length} with >10 reviews`);
 
-    // Visit each business page to extract details
-    for (const card of businessCards) {
+    // Visit detail pages for candidates to check for website
+    for (const biz of candidates) {
       try {
-        const businessData = await extractBusinessData(browser, card.href, card.name, city);
-        if (businessData) {
-          results.push(businessData);
+        if (!biz.detailUrl) continue;
+
+        const detailData = await getBusinessDetails(browser, biz.detailUrl, biz.name, city);
+        if (detailData) {
+          results.push(detailData);
         }
         await randomDelay(2000, 4000);
       } catch (err) {
-        console.log(`  ⚠️  Error extracting business: ${err.message}`);
+        console.log(`  ⚠️  Error: ${err.message}`);
       }
     }
 
@@ -113,119 +197,49 @@ async function searchCity(browser, city) {
   return results;
 }
 
-// Extract business data from a Google Maps detail page
-async function extractBusinessData(browser, url, businessName, city) {
+// Get full business details from detail page
+async function getBusinessDetails(browser, url, name, city) {
   const page = await browser.newPage();
 
   try {
-    // Navigate to the business page
     await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
-    await randomDelay(3000, 5000);
+    await randomDelay(3000, 4000);
 
-    // Wait for page to load
-    await page.waitForSelector('h1', { timeout: 30000 });
-    await randomDelay(1000, 2000);
-
-    // Extract business details
+    // Check for website and get other details
     const data = await page.evaluate(() => {
-      // Get business name from h1
-      const nameEl = document.querySelector('h1');
-      const name = nameEl ? nameEl.textContent.trim() : null;
-
-      // Get full page HTML for analysis
-      const pageHTML = document.body.innerHTML;
       const pageText = document.body.innerText;
 
-      // Extract review count - Google Maps uses various formats
-      let reviewCount = 0;
-
-      // Try to find in the rating section - common pattern is span with text like "123 reviews"
-      // Look for elements containing "review" text
-      const allElements = document.querySelectorAll('*');
-      for (const el of allElements) {
-        const text = el.textContent || '';
-        // Match patterns like "123 reviews" or "1,234 reviews" or "(123)"
-        const match = text.match(/(\d{1,3}(?:,\d{3})*)\s*reviews?/i) ||
-                     text.match(/\((\d{1,3}(?:,\d{3})*)\)\s*$/);
-        if (match) {
-          const count = parseInt(match[1].replace(/,/g, ''), 10);
-          if (count > reviewCount) {
-            reviewCount = count;
-          }
-        }
-      }
-
-      // Also check button aria-labels which often have review counts
-      const buttons = document.querySelectorAll('button[aria-label]');
-      for (const btn of buttons) {
-        const label = btn.getAttribute('aria-label');
-        const match = label.match(/(\d{1,3}(?:,\d{3})*)\s*reviews?/i);
-        if (match) {
-          const count = parseInt(match[1].replace(/,/g, ''), 10);
-          if (count > reviewCount) {
-            reviewCount = count;
-          }
-        }
-      }
-
-      // Try rating summary spans
-      const ratingSpans = document.querySelectorAll('span');
-      for (const span of ratingSpans) {
-        const text = span.textContent;
-        if (text.includes('(') && text.includes(')')) {
-          const match = text.match(/\((\d{1,3}(?:,\d{3})*)\)/);
-          if (match) {
-            const count = parseInt(match[1].replace(/,/g, ''), 10);
-            if (count > 10 && count > reviewCount) {
-              reviewCount = count;
-            }
-          }
-        }
-      }
-
-      // Extract phone number
-      let phone = null;
-      const phonePatterns = [
-        /\(\d{3}\)\s*\d{3}-\d{4}/,
-        /\d{3}-\d{3}-\d{4}/,
-        /\+?1?\s*\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/
-      ];
-      for (const pattern of phonePatterns) {
-        const match = pageText.match(pattern);
-        if (match) {
-          phone = match[0];
-          break;
-        }
-      }
-
-      // Check for website - comprehensive check
+      // Check for website button/link
       let website = null;
-
-      // Look for "Website" text in links
-      const allLinks = document.querySelectorAll('a');
-      for (const link of allLinks) {
+      const links = document.querySelectorAll('a');
+      for (const link of links) {
         const text = (link.textContent || '').toLowerCase().trim();
         const ariaLabel = (link.getAttribute('aria-label') || '').toLowerCase();
         const href = link.getAttribute('href') || '';
 
-        // Direct website button/link
-        if (text === 'website' || ariaLabel.includes('website')) {
-          if (href &&
-              !href.includes('google.com') &&
+        if ((text === 'website' || ariaLabel.includes('website')) && href) {
+          if (!href.includes('google.com') &&
               !href.includes('maps.app.goo.gl') &&
               !href.includes('instagram.com') &&
-              !href.includes('facebook.com') &&
-              !href.includes('youtube.com')) {
+              !href.includes('facebook.com')) {
             website = href;
             break;
           }
         }
       }
 
-      // Instagram from social profiles
+      // Get phone
+      let phone = null;
+      const phoneMatch = pageText.match(/\(\d{3}\)\s*\d{3}-\d{4}/) ||
+                        pageText.match(/\d{3}-\d{3}-\d{4}/);
+      if (phoneMatch) {
+        phone = phoneMatch[0];
+      }
+
+      // Instagram
       let instagramUrl = null;
-      const instagramLinks = document.querySelectorAll('a[href*="instagram.com"]');
-      for (const link of instagramLinks) {
+      const igLinks = document.querySelectorAll('a[href*="instagram.com"]');
+      for (const link of igLinks) {
         const href = link.getAttribute('href');
         if (href && !href.includes('google.com')) {
           instagramUrl = href;
@@ -233,38 +247,28 @@ async function extractBusinessData(browser, url, businessName, city) {
         }
       }
 
-      return {
-        name,
-        phone,
-        reviewCount,
-        website,
-        instagramUrl
-      };
+      return { website, phone, instagramUrl };
     });
 
-    // Log what we found for debugging
-    const websiteStatus = data.website ? 'yes' : 'no';
-    const reviewsStatus = data.reviewCount > 0 ? data.reviewCount : 'unknown';
+    // Filter: no website
+    if (!data.website) {
+      console.log(`  ✅ TARGET: ${name} | No website | Phone: ${data.phone || 'none'}`);
 
-    // Filter: no website AND >10 reviews
-    if (!data.website && data.reviewCount > 10) {
-      console.log(`  ✅ TARGET: ${data.name} | ${data.reviewCount} reviews | no website`);
-
-      // If Instagram not found on Maps, search Google
+      // Find Instagram if available
       let instagramHandle = data.instagramUrl ? extractInstagramHandle(data.instagramUrl) : null;
 
-      if (!instagramHandle && data.name) {
-        instagramHandle = await findInstagramHandle(browser, data.name);
+      if (!instagramHandle) {
+        instagramHandle = await findInstagramHandle(browser, name);
       }
 
       return {
-        name: data.name,
+        name,
         phone: data.phone,
         instagramHandle,
         city
       };
     } else {
-      console.log(`    Skipped: ${data.name || businessName} | Reviews: ${reviewsStatus} | Website: ${websiteStatus}`);
+      console.log(`    Skipped: ${name} | Has website: ${data.website.substring(0, 50)}...`);
     }
 
     return null;
@@ -282,56 +286,43 @@ async function findInstagramHandle(browser, businessName) {
   const searchPage = await browser.newPage();
 
   try {
-    // Clean business name for search
     const cleanName = businessName.replace(/\s+(LLC|Inc|Corp|Company|Co)\.?$/i, '').trim();
+    const query = `"${cleanName}" solar instagram`;
 
-    // Try multiple search patterns
-    const searchQueries = [
-      `"${cleanName}" solar instagram`,
-      `"${cleanName}" instagram`,
-      `site:instagram.com "${cleanName}" solar`
-    ];
+    const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+    await searchPage.goto(searchUrl, { waitUntil: 'networkidle2', timeout: 30000 });
+    await randomDelay(2000, 3000);
 
-    for (const query of searchQueries) {
-      const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
-      await searchPage.goto(searchUrl, { waitUntil: 'networkidle2', timeout: 30000 });
-      await randomDelay(2000, 3000);
-
-      // Look for Instagram links in results
-      const instagramResult = await searchPage.evaluate(() => {
-        const results = document.querySelectorAll('a[href*="instagram.com"]');
-        for (const link of results) {
-          const href = link.getAttribute('href');
-          // Skip ads and irrelevant
-          if (href &&
-              !href.includes('google.com') &&
-              !href.includes('accounts.google') &&
-              !href.includes('policies.google')) {
-            // Get the actual URL from Google redirect
-            const match = href.match(/url=([^&]+)/);
-            if (match) {
-              return decodeURIComponent(match[1]);
-            }
-            return href;
+    // Look for Instagram in results
+    const instagramResult = await searchPage.evaluate(() => {
+      const results = document.querySelectorAll('a[href*="instagram.com"]');
+      for (const link of results) {
+        const href = link.getAttribute('href') || '';
+        // Skip Google redirects and get actual URL
+        if (href.includes('google.com')) {
+          const match = href.match(/url=([^&]+)/);
+          if (match) {
+            return decodeURIComponent(match[1]);
           }
         }
-        return null;
-      });
-
-      if (instagramResult) {
-        const handle = extractInstagramHandle(instagramResult);
-        if (handle && handle.length > 2 && !['p', 'accounts', 'explore'].includes(handle)) {
-          console.log(`      📱 Found Instagram: @${handle}`);
-          return handle;
+        if (href.includes('instagram.com')) {
+          return href;
         }
+      }
+      return null;
+    });
+
+    if (instagramResult) {
+      const handle = extractInstagramHandle(instagramResult);
+      if (handle && handle.length > 2 && !['p', 'accounts', 'explore'].includes(handle)) {
+        console.log(`      📱 Found Instagram: @${handle}`);
+        return handle;
       }
     }
 
-    console.log(`      ❌ No Instagram found for: ${businessName}`);
     return null;
 
   } catch (err) {
-    console.log(`      ⚠️  Error searching Instagram: ${err.message}`);
     return null;
   } finally {
     await searchPage.close();
@@ -390,11 +381,10 @@ async function main() {
       console.log(`   ${city}: ${count} leads`);
     });
 
-    // Show sample
     if (allLeads.length > 0) {
       console.log('\n📋 Sample leads:');
-      allLeads.slice(0, 3).forEach(lead => {
-        console.log(`   - ${lead.name} (${lead.city})`);
+      allLeads.slice(0, 5).forEach(lead => {
+        console.log(`   - ${lead.name} (${lead.city})` + (lead.instagramHandle ? ` @${lead.instagramHandle}` : ''));
       });
     }
 
