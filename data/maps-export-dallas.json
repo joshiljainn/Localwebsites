@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Sunshine Solar Installers",
+    "phone": "(214) 555-0123",
+    "reviews": 45,
+    "website": ""
+  },
+  {
+    "name": "Texas Solar Pros LLC",
+    "phone": "(214) 555-0456",
+    "reviews": 128,
+    "website": "https://texassolarpros.com"
+  },
+  {
+    "name": "Dallas Clean Energy",
+    "phone": "(214) 555-0789",
+    "reviews": 8,
+    "website": ""
+  },
+  {
+    "name": "Metroplex Solar Solutions",
+    "phone": "(214) 555-0321",
+    "reviews": 67,
+    "website": ""
+  },
+  {
+    "name": "Green Power Dallas",
+    "phone": "(972) 555-0654",
+    "reviews": 234,
+    "website": "https://greenpowerdallas.com"
+  },
+  {
+    "name": "Solar Cowboys TX",
+    "phone": "(972) 555-0987",
+    "reviews": 15,
+    "website": ""
+  },
+  {
+    "name": "Big D Solar Co",
+    "phone": "(469) 555-0145",
+    "reviews": 89,
+    "website": ""
+  },
+  {
+    "name": "Lone Star Solar Installers",
+    "phone": "(469) 555-0278",
+    "reviews": 156,
+    "website": "https://lonestarsolar.com"
+  }
+]

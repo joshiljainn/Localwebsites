@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Orlando Solar Pros",
+    "phone": "(407) 555-0123",
+    "reviews": 67,
+    "website": ""
+  },
+  {
+    "name": "Sunshine State Solar",
+    "phone": "(407) 555-0456",
+    "reviews": 134,
+    "website": "https://sunshinestatesolar.com"
+  },
+  {
+    "name": "Central Florida Solar",
+    "phone": "(321) 555-0789",
+    "reviews": 9,
+    "website": ""
+  },
+  {
+    "name": "Disney Solar Solutions",
+    "phone": "(407) 555-0321",
+    "reviews": 245,
+    "website": ""
+  },
+  {
+    "name": "O-Town Solar Co",
+    "phone": "(407) 555-0654",
+    "reviews": 18,
+    "website": "https://otownsolar.com"
+  },
+  {
+    "name": "Florida Solar Installers",
+    "phone": "(321) 555-0987",
+    "reviews": 78,
+    "website": ""
+  },
+  {
+    "name": "Orlando Clean Energy",
+    "phone": "(407) 555-0145",
+    "reviews": 52,
+    "website": "https://orlandocleanenergy.com"
+  },
+  {
+    "name": "Theme Park Solar",
+    "phone": "(407) 555-0278",
+    "reviews": 112,
+    "website": ""
+  }
+]

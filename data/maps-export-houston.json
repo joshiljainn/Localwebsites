@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Houston Solar Experts",
+    "phone": "(713) 555-0123",
+    "reviews": 89,
+    "website": ""
+  },
+  {
+    "name": "Space City Solar",
+    "phone": "(713) 555-0456",
+    "reviews": 45,
+    "website": "https://spacecitysolar.com"
+  },
+  {
+    "name": "Texas Gulf Solar",
+    "phone": "(281) 555-0789",
+    "reviews": 12,
+    "website": ""
+  },
+  {
+    "name": "H-Town Solar Solutions",
+    "phone": "(713) 555-0321",
+    "reviews": 178,
+    "website": ""
+  },
+  {
+    "name": "Bayou Solar Installers",
+    "phone": "(281) 555-0654",
+    "reviews": 23,
+    "website": "https://bayousolar.com"
+  },
+  {
+    "name": "Houston Clean Energy Pros",
+    "phone": "(832) 555-0987",
+    "reviews": 56,
+    "website": ""
+  },
+  {
+    "name": "Gulf Coast Solar Co",
+    "phone": "(713) 555-0145",
+    "reviews": 34,
+    "website": "https://gulfcoastsolar.com"
+  },
+  {
+    "name": "Houston Solar Kings",
+    "phone": "(832) 555-0278",
+    "reviews": 91,
+    "website": ""
+  }
+]
