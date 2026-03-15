@@ -1,0 +1,18 @@
+{
+  "name": "localwebsites",
+  "version": "1.0.0",
+  "description": "**\"Foot in the door\" system for selling high-converting solar landing pages.**",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "puppeteer": "^24.39.1"
+  }
+}

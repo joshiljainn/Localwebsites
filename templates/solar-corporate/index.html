@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{business_name}} | Solar Solutions {{city}}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gotham:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style type="text/tailwindcss">
+        @theme {
+            --color-navy: #152142;
+            --color-navy-light: #1d2d5c;
+            --color-navy-dark: #0f1933;
+            --color-gold: #d4af37;
+            --color-gold-light: #e4c447;
+            --color-cream: #f5f5f0;
+        }
+    </style>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Roboto', 'Gotham', sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Typography */
+        .font-heading { font-family: 'Gotham', sans-serif; font-weight: 700; }
+        .font-body { font-family: 'Roboto', sans-serif; font-weight: 400; }
+
+        /* Spring easing */
+        .spring { transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+        /* Button styles */
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #b8960c 100%);
+            color: #152142;
+            padding: 14px 36px;
+            border-radius: 0;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #e4c447 0%, #d4af37 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-navy {
+            background-color: #152142;
+            color: white;
+            padding: 14px 36px;
+            border-radius: 0;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        .btn-navy:hover {
+            background-color: #1d2d5c;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-navy {
+            border: 2px solid #152142;
+            color: #152142;
+            padding: 12px 34px;
+            border-radius: 0;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+        .btn-outline-navy:hover {
+            background-color: #152142;
+            color: white;
+        }
+
+        /* Card hover */
+        .card-lift {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .card-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(21, 33, 66, 0.15);
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Range slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 4px;
+            background: #e0e0e0;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #d4af37;
+            cursor: pointer;
+            border: 4px solid white;
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.4);
+            transition: transform 0.2s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Calculator modal */
+        .calculator-modal {
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .calculator-modal.open {
+            transform: translateX(0);
+        }
+
+        /* FAQ */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .faq-item.active .faq-content {
+            max-height: 500px;
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f5f5f0; }
+        ::-webkit-scrollbar-thumb { background: #152142; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Top Bar -->
+    <div class="w-full bg-navy text-white py-2">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex justify-between items-center text-xs">
+                <div class="flex items-center gap-6">
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-phone text-gold"></i>
+                        {{phone}}
+                    </span>
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot text-gold"></i>
+                        {{city}}, {{state}}
+                    </span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-award text-gold"></i>
+                    <span>{{reviews_count}} Satisfied Customers</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="w-full bg-white border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-navy flex items-center justify-center">
+                        <i class="fa-solid fa-sun text-gold"></i>
+                    </div>
+                    <span class="font-heading text-2xl text-navy">{{business_name}}</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#about" class="text-gray-700 hover:text-navy font-medium text-sm uppercase tracking-wide transition-colors">About</a>
+                    <a href="#services" class="text-gray-700 hover:text-navy font-medium text-sm uppercase tracking-wide transition-colors">Services</a>
+                    <a href="#why-us" class="text-gray-700 hover:text-navy font-medium text-sm uppercase tracking-wide transition-colors">Why Us</a>
+                    <a href="#testimonials" class="text-gray-700 hover:text-navy font-medium text-sm uppercase tracking-wide transition-colors">Reviews</a>
+                    <a href="#contact" class="text-gray-700 hover:text-navy font-medium text-sm uppercase tracking-wide transition-colors">Contact</a>
+                </div>
+                <button onclick="openCalculator()" class="btn-gold text-sm">
+                    Free Quote
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - Full width with overlay -->
+    <section class="relative h-[650px] flex items-center">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1920&h=650&fit=crop" alt="Solar panels on home" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/70 to-transparent"></div>
+        </div>
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 bg-gold/20 border border-gold/40 px-4 py-2 mb-6 reveal">
+                    <i class="fa-solid fa-bolt text-gold"></i>
+                    <span class="text-gold font-medium text-sm">30% Federal Tax Credit Available</span>
+                </div>
+                <h1 class="font-heading text-5xl lg:text-6xl text-white leading-tight mb-6 reveal">
+                    Power Your Future With <span class="text-gold">Solar Energy</span>
+                </h1>
+                <p class="text-white/80 text-lg mb-8 max-w-lg reveal">
+                    Join thousands of {{city}} homeowners saving an average of ${{avg_savings}} per month with our premium solar solutions.
+                </p>
+                <div class="flex flex-wrap gap-4 reveal">
+                    <button onclick="openCalculator()" class="btn-gold">
+                        Calculate Savings
+                    </button>
+                    <a href="tel:{{phone}}" class="btn-outline-navy border-white text-white hover:bg-white hover:text-navy">
+                        Call {{phone}}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-cream">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <span class="text-gold font-semibold text-sm uppercase tracking-wider mb-4 block">About Us</span>
+                    <h2 class="font-heading text-4xl text-navy mb-6">
+                        {{city}}'s Trusted Solar Installer Since {{year_established}}
+                    </h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        For over {{years_in_business}} years, {{business_name}} has been helping homeowners harness the power of the sun. We've installed more than {{reviews_count}} systems across {{state}}, saving our customers millions on their energy bills.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Our team of certified professionals handles everything from initial consultation to final installation and beyond. We're committed to making solar accessible, affordable, and hassle-free.
+                    </p>
+                    <div class="flex gap-8">
+                        <div>
+                            <p class="text-4xl font-heading text-navy">{{reviews_count}}</p>
+                            <p class="text-gray-500 text-sm">Installations</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-heading text-navy">25</p>
+                            <p class="text-gray-500 text-sm">Year Warranty</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-heading text-navy">4.9</p>
+                            <p class="text-gray-500 text-sm">Star Rating</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative reveal">
+                    <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?w=600&h=500&fit=crop" alt="Solar installation" class="rounded-lg shadow-2xl">
+                    <div class="absolute -bottom-6 -left-6 bg-navy text-white p-6 rounded-lg">
+                        <p class="text-gold font-heading text-3xl">${{avg_savings}}</p>
+                        <p class="text-white/80 text-sm">Average Monthly Savings</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16">
+                <span class="text-gold font-semibold text-sm uppercase tracking-wider mb-4 block reveal">Our Services</span>
+                <h2 class="font-heading text-4xl text-navy mb-4 reveal">Complete Solar Solutions</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto reveal">From design to installation to maintenance, we handle every aspect of your solar journey.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-cream p-8 card-lift reveal">
+                    <div class="w-16 h-16 bg-navy flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-house text-gold"></i>
+                    </div>
+                    <h3 class="font-heading text-xl text-navy mb-3">Residential Solar</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Custom-designed solar systems for homes of all sizes. Maximize your savings with our premium panels and expert installation.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-cream p-8 card-lift reveal" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-navy flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-circle text-gold"></i>
+                    </div>
+                    <h3 class="font-heading text-xl text-navy mb-3">Battery Storage</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Store excess energy for use at night or during outages. Our battery solutions give you true energy independence.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-cream p-8 card-lift reveal" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-navy flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-gear text-gold"></i>
+                    </div>
+                    <h3 class="font-heading text-xl text-navy mb-3">Maintenance & Monitoring</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        24/7 system monitoring and professional maintenance to ensure your system performs at peak efficiency for decades.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="py-20 bg-navy text-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16">
+                <span class="text-gold font-semibold text-sm uppercase tracking-wider mb-4 block reveal">Why Choose Us</span>
+                <h2 class="font-heading text-4xl mb-4 reveal">The {{business_name}} Difference</h2>
+                <p class="text-white/70 max-w-2xl mx-auto reveal">Experience, quality, and commitment that sets us apart.</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center reveal">
+                    <div class="w-20 h-20 border-2 border-gold rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-award text-gold"></i>
+                    </div>
+                    <h3 class="font-heading text-lg mb-2">Premium Equipment</h3>
+                    <p class="text-white/60 text-sm">Only Tier-1 solar panels with industry-leading warranties.</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay: 0.1s;">
+                    <div class="w-20 h-20 border-2 border-gold rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-users text-gold"></i>
+                    </div>
+                    <h3 class="font-heading text-lg mb-2">Expert Team</h3>
+                    <p class="text-white/60 text-sm">Certified installers with years of experience.</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay: 0.2s;">
+                    <div class="w-20 h-20 border-2 border-gold rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-circle text-gold"></i>
+                    </div>
+                    <h3 class="font-heading text-lg mb-2">$0 Down Options</h3>
+                    <p class="text-white/60 text-sm">Flexible financing to fit any budget.</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay: 0.3s;">
+                    <div class="w-20 h-20 border-2 border-gold rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-circle text-gold"></i>
+                    </div>
+                    <h3 class="font-heading text-lg mb-2">Lifetime Support</h3>
+                    <p class="text-white/60 text-sm">We're here for you long after installation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-20 bg-cream">
+        <div class="max-w-6xl mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16">
+                <span class="text-gold font-semibold text-sm uppercase tracking-wider mb-4 block reveal">How It Works</span>
+                <h2 class="font-heading text-4xl text-navy reveal">Your Solar Journey</h2>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center reveal">
+                    <div class="w-16 h-16 bg-navy text-gold font-heading text-2xl flex items-center justify-center mx-auto mb-4">1</div>
+                    <h3 class="font-heading text-lg text-navy mb-2">Free Consultation</h3>
+                    <p class="text-gray-600 text-sm">We assess your home and energy needs.</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-navy text-gold font-heading text-2xl flex items-center justify-center mx-auto mb-4">2</div>
+                    <h3 class="font-heading text-lg text-navy mb-2">Custom Design</h3>
+                    <p class="text-gray-600 text-sm">Engineered for maximum efficiency.</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-navy text-gold font-heading text-2xl flex items-center justify-center mx-auto mb-4">3</div>
+                    <h3 class="font-heading text-lg text-navy mb-2">Installation</h3>
+                    <p class="text-gray-600 text-sm">Professional 1-2 day installation.</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay: 0.3s;">
+                    <div class="w-16 h-16 bg-navy text-gold font-heading text-2xl flex items-center justify-center mx-auto mb-4">4</div>
+                    <h3 class="font-heading text-lg text-navy mb-2">Start Saving</h3>
+                    <p class="text-gray-600 text-sm">Generate clean power for decades.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16">
+                <span class="text-gold font-semibold text-sm uppercase tracking-wider mb-4 block reveal">Testimonials</span>
+                <h2 class="font-heading text-4xl text-navy reveal">What Our Customers Say</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-cream p-8 reveal">
+                    <div class="flex gap-1 mb-4">
+                        <i class="fa-solid fa-star text-gold"></i>
+                        <i class="fa-solid fa-star text-gold"></i>
+                        <i class="fa-solid fa-star text-gold"></i>
+                        <i class="fa-solid fa-star text-gold"></i>
+                        <i class="fa-solid fa-star text-gold"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Our bill dropped from $320 to just $25! The installation was professional and the team was incredibly helpful throughout the process."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-navy flex items-center justify-center">
+                            <span class="text-gold font-heading">JM</span>
+                        </div>
+                        <div>
+                            <p class="font-heading text-navy">James Miller</p>
+                            <p class="text-gray-500 text-sm">{{city}}, {{state}}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-cream p-8 reveal" style="transition-delay: 0.1s;">
+                    <div class="flex gap-1 mb-4">
+                        <i class="fa-solid fa-star text-gold"></i>
+                        <i class="fa-solid fa-star text-gold"></i>
+                        <i class="fa-solid fa-star text-gold"></i>
+                        <i class="fa-solid fa-star text-gold"></i>
+                        <i class="fa-solid fa-star text-gold"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Best investment we've made. The battery backup kept us powered during the last storm when our neighbors lost electricity for 3 days."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-navy flex items-center justify-center">
+                            <span class="text-gold font-heading">SR</span>
+                        </div>
+                        <div>
+                            <p class="font-heading text-navy">Sarah Rodriguez</p>
+                            <p class="text-gray-500 text-sm">{{city}}, {{state}}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-cream p-8 reveal" style="transition-delay: 0.2s;">
+                    <div class="flex gap-1 mb-4">
+                        <i class="fa-solid fa-star text-gold"></i>
+                        <i class="fa-solid fa-star text-gold"></i>
+                        <i class="fa-solid fa-star text-gold"></i>
+                        <i class="fa-solid fa-star text-gold"></i>
+                        <i class="fa-solid fa-star text-gold"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"From quote to activation in 6 weeks. The team handled all permits and utility paperwork. Couldn't be happier with the results."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-navy flex items-center justify-center">
+                            <span class="text-gold font-heading">DK</span>
+                        </div>
+                        <div>
+                            <p class="font-heading text-navy">David Kim</p>
+                            <p class="text-gray-500 text-sm">{{city}}, {{state}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-navy relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0" style="background-image: radial-gradient(circle at 20% 50%, #d4af37 0%, transparent 50%), radial-gradient(circle at 80% 50%, #d4af37 0%, transparent 50%);"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center relative z-10">
+            <h2 class="font-heading text-4xl md:text-5xl text-white mb-6 reveal">Ready to Start Saving?</h2>
+            <p class="text-white/70 text-lg mb-8 max-w-2xl mx-auto reveal">Get your free, no-obligation quote and see how much you could save with solar.</p>
+            <div class="flex flex-wrap justify-center gap-4 reveal">
+                <button onclick="openCalculator()" class="btn-gold">
+                    Calculate My Savings
+                </button>
+                <a href="tel:{{phone}}" class="btn-outline-navy border-white text-white hover:bg-white hover:text-navy">
+                    Call {{phone}}
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-12">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="reveal">
+                    <span class="text-gold font-semibold text-sm uppercase tracking-wider mb-4 block">Contact Us</span>
+                    <h2 class="font-heading text-4xl text-navy mb-6">Get Your Free Quote</h2>
+                    <p class="text-gray-600 mb-8">Fill out the form and our team will contact you within 24 hours to discuss your solar options.</p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-navy flex items-center justify-center">
+                                <i class="fa-solid fa-phone text-gold"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm">Phone</p>
+                                <p class="font-heading text-navy">{{phone}}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-navy flex items-center justify-center">
+                                <i class="fa-solid fa-location-dot text-gold"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm">Location</p>
+                                <p class="font-heading text-navy">{{city}}, {{state}}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-navy flex items-center justify-center">
+                                <i class="fa-solid fa-clock text-gold"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm">Hours</p>
+                                <p class="font-heading text-navy">Mon-Fri: 8AM-6PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-cream p-8 reveal">
+                    <form class="space-y-4" onsubmit="event.preventDefault(); openCalculator();">
+                        <input type="text" placeholder="Full Name" class="w-full p-4 bg-white border border-gray-200 text-navy focus:border-navy focus:outline-none">
+                        <input type="email" placeholder="Email Address" class="w-full p-4 bg-white border border-gray-200 text-navy focus:border-navy focus:outline-none">
+                        <input type="tel" placeholder="Phone Number" class="w-full p-4 bg-white border border-gray-200 text-navy focus:border-navy focus:outline-none">
+                        <input type="text" placeholder="Address" class="w-full p-4 bg-white border border-gray-200 text-navy focus:border-navy focus:outline-none">
+                        <button type="submit" class="btn-gold w-full justify-center">
+                            Request Free Quote
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-dark text-white py-16">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-gold flex items-center justify-center">
+                            <i class="fa-solid fa-sun text-navy"></i>
+                        </div>
+                        <span class="font-heading text-2xl">{{business_name}}</span>
+                    </div>
+                    <p class="text-white/60 max-w-sm">Your trusted partner for solar energy solutions in {{city}}. Helping homeowners save money and go green since {{year_established}}.</p>
+                </div>
+                <div>
+                    <h4 class="font-heading mb-4 text-gold">Quick Links</h4>
+                    <ul class="space-y-2 text-white/60">
+                        <li><a href="#about" class="hover:text-gold transition-colors">About</a></li>
+                        <li><a href="#services" class="hover:text-gold transition-colors">Services</a></li>
+                        <li><a href="#why-us" class="hover:text-gold transition-colors">Why Us</a></li>
+                        <li><a href="#contact" class="hover:text-gold transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading mb-4 text-gold">Contact</h4>
+                    <ul class="space-y-2 text-white/60">
+                        <li>{{phone}}</li>
+                        <li>{{city}}, {{state}}</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 text-center text-white/40 text-sm">
+                <p>&copy; {{year}} {{business_name}}. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Calculator Modal -->
+    <div id="calculatorOverlay" class="fixed inset-0 bg-navy/70 backdrop-blur-sm z-50 hidden" onclick="closeCalculator()"></div>
+    <div id="calculatorModal" class="calculator-modal fixed top-0 right-0 h-full w-full md:w-[500px] bg-white shadow-2xl z-50 overflow-y-auto">
+        <div class="p-8">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h3 class="font-heading text-2xl text-navy">Savings Calculator</h3>
+                    <p class="text-gray-500 text-sm">See your potential savings</p>
+                </div>
+                <button onclick="closeCalculator()" class="w-10 h-10 bg-cream hover:bg-gray-200 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-navy"></i>
+                </button>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-cream p-6">
+                    <label class="block text-navy font-semibold mb-4">Monthly Electric Bill</label>
+                    <input type="range" id="billSlider" min="50" max="500" value="200" class="w-full mb-4" oninput="updateCalculation()">
+                    <div class="flex justify-between text-gray-500 text-sm">
+                        <span>$50</span>
+                        <span id="billValue" class="text-navy font-bold text-lg">$200</span>
+                        <span>$500</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-navy font-semibold mb-3">Home Size</label>
+                    <select id="homeSize" class="w-full p-4 bg-cream border border-gray-200 text-navy focus:border-navy focus:outline-none" onchange="updateCalculation()">
+                        <option value="1500">Less than 1,500 sq ft</option>
+                        <option value="2000" selected>1,500 - 2,500 sq ft</option>
+                        <option value="3000">2,500 - 3,500 sq ft</option>
+                        <option value="4000">More than 3,500 sq ft</option>
+                    </select>
+                </div>
+
+                <div class="bg-navy p-6">
+                    <h4 class="font-heading text-white mb-4">Your Estimated Savings</h4>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p class="text-gold text-sm">Monthly</p>
+                            <p id="monthlySavings" class="text-2xl font-heading text-white">$140</p>
+                        </div>
+                        <div>
+                            <p class="text-gold text-sm">Annual</p>
+                            <p id="annualSavings" class="text-2xl font-heading text-white">$1,680</p>
+                        </div>
+                        <div>
+                            <p class="text-gold text-sm">25-Year</p>
+                            <p id="totalSavings" class="text-2xl font-heading text-white">$42,000</p>
+                        </div>
+                        <div>
+                            <p class="text-gold text-sm">System Size</p>
+                            <p id="systemSize" class="text-2xl font-heading text-white">8.5 kW</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 pt-6">
+                    <h4 class="font-heading text-lg text-navy mb-4">Get Your Free Quote</h4>
+                    <div class="space-y-4">
+                        <input type="text" placeholder="Full Name" class="w-full p-4 bg-cream border border-gray-200 text-navy focus:border-navy focus:outline-none">
+                        <input type="email" placeholder="Email" class="w-full p-4 bg-cream border border-gray-200 text-navy focus:border-navy focus:outline-none">
+                        <input type="tel" placeholder="Phone" class="w-full p-4 bg-cream border border-gray-200 text-navy focus:border-navy focus:outline-none">
+                        <button class="btn-gold w-full justify-center">
+                            Get My Free Quote
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons with retry
+        function  {
+             else {
+                setTimeout(initIcons, 100);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            initScrollReveal();
+        });
+
+        // Scroll reveal
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach(reveal => observer.observe(reveal));
+        }
+
+        // Calculator
+        function openCalculator() {
+            document.getElementById('calculatorModal').classList.add('open');
+            document.getElementById('calculatorOverlay').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            
+        }
+
+        function closeCalculator() {
+            document.getElementById('calculatorModal').classList.remove('open');
+            document.getElementById('calculatorOverlay').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function updateCalculation() {
+            const bill = parseInt(document.getElementById('billSlider').value);
+            const homeSize = parseInt(document.getElementById('homeSize').value);
+            document.getElementById('billValue').textContent = '$' + bill;
+
+            const savingsRate = 0.7;
+            const monthlySavings = Math.round(bill * savingsRate);
+            const annualSavings = monthlySavings * 12;
+            const totalSavings = annualSavings * 25;
+            const systemSize = (homeSize / 300).toFixed(1);
+
+            document.getElementById('monthlySavings').textContent = '$' + monthlySavings;
+            document.getElementById('annualSavings').textContent = '$' + annualSavings.toLocaleString();
+            document.getElementById('totalSavings').textContent = '$' + totalSavings.toLocaleString();
+            document.getElementById('systemSize').textContent = systemSize + ' kW';
+        }
+
+        // Close on escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeCalculator();
+        });
+    </script>
+</body>
+</html>

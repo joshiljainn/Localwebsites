@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{business_name}} | Solar Power Solutions in {{city}}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style type="text/tailwindcss">
+        @theme {
+            --color-teal: #5a8a8a;
+            --color-teal-dark: #4a7575;
+            --color-teal-light: #6a9a9a;
+            --color-cream: #f8f7f4;
+            --color-charcoal: #1e1e1e;
+            --color-offwhite: #f4f4f4;
+        }
+    </style>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #ffffff;
+            color: #1e1e1e;
+            letter-spacing: -0.5px;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        .font-heading { font-family: 'Manrope', sans-serif; font-weight: 700; }
+        .font-body { font-family: 'Manrope', sans-serif; font-weight: 400; }
+
+        /* Spring easing */
+        .spring { transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+        /* Button styles matching reference */
+        .btn-primary {
+            background-color: #5a8a8a;
+            color: white;
+            padding: 12px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            background-color: #4a7575;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid #5a8a8a;
+            color: #5a8a8a;
+            padding: 12px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-outline:hover {
+            background-color: #5a8a8a;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Card hover effect */
+        .card-hover {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(90, 138, 138, 0.15);
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f4f4f4; }
+        ::-webkit-scrollbar-thumb { background: #5a8a8a; border-radius: 4px; }
+
+        /* Range slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            background: #5a8a8a;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(90, 138, 138, 0.4);
+            transition: transform 0.2s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        /* Calculator modal */
+        .calculator-modal {
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .calculator-modal.open {
+            transform: translateX(0);
+        }
+
+        /* FAQ accordion */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .faq-item.active .faq-content {
+            max-height: 500px;
+        }
+        .faq-icon {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Service card specific */
+        .service-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .service-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="w-full bg-white border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-teal rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-sun text-amber-500" style="font-size: 1.5rem;" class=" text-white"></i>
+                    </div>
+                    <span class="font-heading text-xl text-charcoal">{{business_name}}</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#benefits" class="text-black/80 hover:text-teal transition-colors font-medium text-sm">Benefits</a>
+                    <a href="#services" class="text-black/80 hover:text-teal transition-colors font-medium text-sm">Services</a>
+                    <a href="#process" class="text-black/80 hover:text-teal transition-colors font-medium text-sm">Process</a>
+                    <a href="#faq" class="text-black/80 hover:text-teal transition-colors font-medium text-sm">FAQ</a>
+                </div>
+                <button onclick="openCalculator()" class="btn-primary text-sm">
+                    Free Quote
+                    <i class="fa-solid fa-arrow-right" style="font-size: 1.25rem;"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - Split layout matching reference -->
+    <section class="relative min-h-[85vh] flex items-center bg-cream">
+        <div class="w-full max-w-7xl mx-auto px-6 lg:px-12 py-16">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="space-y-8">
+                    <div class="inline-flex items-center gap-2 bg-teal/10 px-4 py-2 rounded-full reveal">
+                        <i class="fa-solid fa-star text-teal" style="font-size: 1rem;" class=" text-teal"></i>
+                        <span class="text-teal font-medium text-sm">30% Federal Tax Credit Available</span>
+                    </div>
+
+                    <h1 class="font-heading text-5xl lg:text-6xl text-charcoal leading-tight reveal">
+                        Gain Your<br>Energy<br><span class="text-teal">Independence</span>
+                    </h1>
+
+                    <p class="text-black/80 text-lg max-w-md reveal">
+                        Stop paying rising utility rates. Generate your own clean power and save thousands every year with solar.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 reveal">
+                        <button onclick="openCalculator()" class="btn-primary">
+                            Calculate Savings
+                            <i class="fa-solid fa-calculator" style="font-size: 1rem;"></i>
+                        </button>
+                        <a href="tel:{{phone}}" class="btn-outline">
+                            {{phone}}
+                        </a>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="flex gap-8 pt-4 reveal">
+                        <div>
+                            <p class="text-3xl font-heading text-teal">${{avg_savings}}</p>
+                            <p class="text-sm text-black/80">Avg Monthly Savings</p>
+                        </div>
+                        <div class="w-px bg-gray-300"></div>
+                        <div>
+                            <p class="text-3xl font-heading text-teal">{{reviews_count}}</p>
+                            <p class="text-sm text-black/80">Happy Customers</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Images Grid - matching reference -->
+                <div class="relative reveal">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <div class="rounded-xl overflow-hidden shadow-lg">
+                                <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=400&h=300&fit=crop" alt="Solar panels on home" class="w-full h-48 object-cover">
+                            </div>
+                            <div class="rounded-xl overflow-hidden shadow-lg">
+                                <img src="https://images.unsplash.com/photo-1548613053-220e7558188c?w=400&h=250&fit=crop" alt="Close up solar panels" class="w-full h-40 object-cover">
+                            </div>
+                        </div>
+                        <div class="pt-8">
+                            <div class="rounded-xl overflow-hidden shadow-lg">
+                                <img src="https://images.unsplash.com/photo-1611365892117-00ac5ef43c90?w=400&h=400&fit=crop" alt="Modern solar home" class="w-full h-72 object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+            <span class="text-teal font-medium text-sm uppercase tracking-wider mb-4 block reveal">Our Mission</span>
+            <h2 class="font-heading text-3xl lg:text-4xl text-charcoal mb-6 reveal">
+                Making solar accessible to every homeowner in {{city}}
+            </h2>
+            <p class="text-black/80 text-lg mb-8 reveal">
+                Since {{year_established}}, we've helped thousands of families reduce their energy bills and embrace clean power. Our team handles everything from permits to installation.
+            </p>
+            <button onclick="openCalculator()" class="btn-primary reveal">
+                Get Free Quote
+            </button>
+        </div>
+    </section>
+
+    <!-- Benefits Section - 3 Cards -->
+    <section id="benefits" class="py-20 bg-offwhite">
+        <div class="max-w-6xl mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16">
+                <span class="text-teal font-medium text-sm uppercase tracking-wider mb-4 block reveal">Why Solar?</span>
+                <h2 class="font-heading text-3xl lg:text-4xl text-charcoal reveal">How Can Solar Benefit You</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Benefit 1 -->
+                <div class="bg-white rounded-xl p-8 card-hover reveal">
+                    <div class="w-14 h-14 bg-teal/10 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-wallet text-teal" style="font-size: 1.5rem;" class="w-7 h-7 text-teal"></i>
+                    </div>
+                    <h3 class="font-heading text-xl text-charcoal mb-3">Save Money</h3>
+                    <p class="text-black/80 text-sm leading-relaxed">
+                        Reduce your electric bill by up to 70%. Our customers save an average of ${{avg_savings}} per month.
+                    </p>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="bg-white rounded-xl p-8 card-hover reveal" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-teal/10 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-house" style="font-size: 1.5rem;" class="w-7 h-7 text-teal"></i>
+                    </div>
+                    <h3 class="font-heading text-xl text-charcoal mb-3">Increase Value</h3>
+                    <p class="text-black/80 text-sm leading-relaxed">
+                        Solar panels boost home values by 4.1% on average. It's an investment that pays dividends.
+                    </p>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="bg-white rounded-xl p-8 card-hover reveal" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-teal/10 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-shield text-teal" style="font-size: 1.5rem;" class="w-7 h-7 text-teal"></i>
+                    </div>
+                    <h3 class="font-heading text-xl text-charcoal mb-3">25-Year Warranty</h3>
+                    <p class="text-black/80 text-sm leading-relaxed">
+                        Comprehensive coverage on panels, inverters, and installation. Your peace of mind, guaranteed.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promise Section - Split with image -->
+    <section class="py-20 bg-teal">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?w=600&h=500&fit=crop" alt="Solar panel installation" class="rounded-xl shadow-2xl">
+                </div>
+                <div class="text-white reveal">
+                    <span class="text-white/70 font-medium text-sm uppercase tracking-wider mb-4 block">Our Promise</span>
+                    <h2 class="font-heading text-3xl lg:text-4xl mb-6">Quality You Can Trust</h2>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-white" style="font-size: 1.25rem;" class=" text-white flex-shrink-0 mt-0.5"></i>
+                            <span class="text-white/90">Premium Tier-1 solar panels with 25-year performance warranty</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-white" style="font-size: 1.25rem;" class=" text-white flex-shrink-0 mt-0.5"></i>
+                            <span class="text-white/90">Certified installers with 500+ successful projects</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-white" style="font-size: 1.25rem;" class=" text-white flex-shrink-0 mt-0.5"></i>
+                            <span class="text-white/90">End-to-end service: permits, installation, utility connection</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-white" style="font-size: 1.25rem;" class=" text-white flex-shrink-0 mt-0.5"></i>
+                            <span class="text-white/90">$0 down financing options available</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16">
+                <span class="text-teal font-medium text-sm uppercase tracking-wider mb-4 block reveal">What We Do</span>
+                <h2 class="font-heading text-3xl lg:text-4xl text-charcoal reveal">Installation Services</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Service 1 -->
+                <div class="service-card card-hover reveal">
+                    <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?w=500&h=200&fit=crop" alt="Residential Solar">
+                    <div class="p-6">
+                        <h3 class="font-heading text-lg text-charcoal mb-2">Residential Solar</h3>
+                        <p class="text-charcoal/80 text-sm mb-4">Complete home solar systems designed for maximum efficiency and savings.</p>
+                        <button onclick="openCalculator()" class="btn-primary text-sm">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card card-hover reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?w=500&h=200&fit=crop" alt="Battery Storage">
+                    <div class="p-6">
+                        <h3 class="font-heading text-lg text-charcoal mb-2">Battery Storage</h3>
+                        <p class="text-charcoal/80 text-sm mb-4">Store excess energy for nighttime use and backup power during outages.</p>
+                        <button onclick="openCalculator()" class="btn-primary text-sm">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card card-hover reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1548613053-220e7558188c?w=500&h=200&fit=crop" alt="System Upgrades">
+                    <div class="p-6">
+                        <h3 class="font-heading text-lg text-charcoal mb-2">System Upgrades</h3>
+                        <p class="text-charcoal/80 text-sm mb-4">Expand your existing solar system or upgrade to the latest technology.</p>
+                        <button onclick="openCalculator()" class="btn-primary text-sm">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card card-hover reveal" style="transition-delay: 0.3s;">
+                    <img src="https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?w=500&h=200&fit=crop" alt="Maintenance">
+                    <div class="p-6">
+                        <h3 class="font-heading text-lg text-charcoal mb-2">Maintenance & Monitoring</h3>
+                        <p class="text-charcoal/80 text-sm mb-4">24/7 system monitoring and proactive maintenance to keep you running.</p>
+                        <button onclick="openCalculator()" class="btn-primary text-sm">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section - Split layout with form -->
+    <section class="py-20 bg-offwhite">
+        <div class="max-w-6xl mx-auto px-6 lg:px-12">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left - Form -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg reveal">
+                    <span class="text-teal font-medium text-sm uppercase tracking-wider mb-2 block">Get Started</span>
+                    <h3 class="font-heading text-2xl text-charcoal mb-6">Request Your Free Solar Consultation</h3>
+                    <form class="space-y-4" onsubmit="event.preventDefault(); openCalculator();">
+                        <input type="text" placeholder="Full Name" class="w-full p-4 bg-offwhite border border-gray-200 rounded-lg text-charcoal focus:border-teal focus:outline-none transition-colors">
+                        <input type="email" placeholder="Email Address" class="w-full p-4 bg-offwhite border border-gray-200 rounded-lg text-charcoal focus:border-teal focus:outline-none transition-colors">
+                        <input type="tel" placeholder="Phone Number" class="w-full p-4 bg-offwhite border border-gray-200 rounded-lg text-charcoal focus:border-teal focus:outline-none transition-colors">
+                        <button type="submit" class="btn-primary w-full justify-center">
+                            Schedule Consultation
+                            <i class="fa-solid fa-calendar" style="font-size: 1rem;"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right - Image -->
+                <div class="reveal">
+                    <img src="https://images.unsplash.com/photo-1566041510394-1c3375182585?w=600&h=500&fit=crop" alt="Modern home with solar panels" class="rounded-2xl shadow-xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16">
+                <span class="text-teal font-medium text-sm uppercase tracking-wider mb-4 block reveal">How It Works</span>
+                <h2 class="font-heading text-3xl lg:text-4xl text-charcoal reveal">Simple 3-Step Process</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center reveal">
+                    <div class="w-16 h-16 bg-teal rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-white font-heading text-2xl">1</span>
+                    </div>
+                    <h3 class="font-heading text-xl text-charcoal mb-3">Free Consultation</h3>
+                    <p class="text-black/80 text-sm">We assess your home's solar potential and design a custom system.</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-teal rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-white font-heading text-2xl">2</span>
+                    </div>
+                    <h3 class="font-heading text-xl text-charcoal mb-3">Expert Installation</h3>
+                    <p class="text-black/80 text-sm">Our certified team completes installation in 1-2 days.</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-teal rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-white font-heading text-2xl">3</span>
+                    </div>
+                    <h3 class="font-heading text-xl text-charcoal mb-3">Start Saving</h3>
+                    <p class="text-black/80 text-sm">Flip the switch and watch your energy bills drop immediately.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-offwhite">
+        <div class="max-w-3xl mx-auto px-6 lg:px-12">
+            <div class="text-center mb-12">
+                <span class="text-teal font-medium text-sm uppercase tracking-wider mb-4 block reveal">FAQ</span>
+                <h2 class="font-heading text-3xl lg:text-4xl text-charcoal reveal">Common Questions</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="faq-item bg-white rounded-xl overflow-hidden reveal">
+                    <button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)">
+                        <span class="font-heading text-charcoal">How much does solar installation cost?</span>
+                        <i class="fa-solid fa-plus" style="font-size: 1rem;" class="faq-icon  text-teal"></i>
+                    </button>
+                    <div class="faq-content">
+                        <div class="px-6 pb-6 text-black/80">
+                            Costs vary based on system size. With the 30% federal tax credit and $0-down financing options, most homeowners start saving immediately without any upfront costs.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl overflow-hidden reveal" style="transition-delay: 0.05s;">
+                    <button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)">
+                        <span class="font-heading text-charcoal">How long does installation take?</span>
+                        <i class="fa-solid fa-plus" style="font-size: 1rem;" class="faq-icon  text-teal"></i>
+                    </button>
+                    <div class="faq-content">
+                        <div class="px-6 pb-6 text-black/80">
+                            Physical installation typically takes 1-2 days. The entire process from contract to activation averages 4-8 weeks including permits and utility approval.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl overflow-hidden reveal" style="transition-delay: 0.1s;">
+                    <button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)">
+                        <span class="font-heading text-charcoal">What warranties do you offer?</span>
+                        <i class="fa-solid fa-plus" style="font-size: 1rem;" class="faq-icon  text-teal"></i>
+                    </button>
+                    <div class="faq-content">
+                        <div class="px-6 pb-6 text-black/80">
+                            We provide a 25-year performance warranty on panels, 10-12 years on inverters, and 10 years on installation workmanship.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-white py-16">
+        <div class="max-w-6xl mx-auto px-6 lg:px-12">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 bg-teal rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-sun text-amber-500" style="font-size: 1.5rem;" class=" text-white"></i>
+                        </div>
+                        <span class="font-heading text-xl">{{business_name}}</span>
+                    </div>
+                    <p class="text-black/60 max-w-sm text-sm">
+                        Helping {{city}} homeowners save money and embrace clean energy since {{year_established}}.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-heading mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-black/60 text-sm">
+                        <li><a href="#benefits" class="hover:text-white transition-colors">Benefits</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#process" class="hover:text-white transition-colors">Process</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading mb-4">Contact</h4>
+                    <ul class="space-y-2 text-black/60 text-sm">
+                        <li>{{phone}}</li>
+                        <li>{{city}}, {{state}}</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 text-center text-white/40 text-sm">
+                <p>&copy; {{year}} {{business_name}}. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Calculator Modal -->
+    <div id="calculatorOverlay" class="fixed inset-0 bg-charcoal/50 backdrop-blur-sm z-50 hidden" onclick="closeCalculator()"></div>
+    <div id="calculatorModal" class="calculator-modal fixed top-0 right-0 h-full w-full md:w-[500px] bg-white shadow-2xl z-50 overflow-y-auto">
+        <div class="p-8">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h3 class="font-heading text-2xl text-charcoal">Savings Calculator</h3>
+                    <p class="text-black/80 text-sm">See your potential savings</p>
+                </div>
+                <button onclick="closeCalculator()" class="w-10 h-10 bg-offwhite hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark" style="font-size: 1.25rem;" class=" text-charcoal"></i>
+                </button>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-offwhite rounded-xl p-6">
+                    <label class="block text-charcoal font-semibold mb-4">Monthly Electric Bill</label>
+                    <input type="range" id="billSlider" min="50" max="500" value="200" class="w-full mb-4" oninput="updateCalculation()">
+                    <div class="flex justify-between text-black/80 text-sm">
+                        <span>$50</span>
+                        <span id="billValue" class="text-teal font-bold text-lg">$200</span>
+                        <span>$500</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-charcoal font-semibold mb-3">Home Size</label>
+                    <select id="homeSize" class="w-full p-4 bg-offwhite border border-gray-200 rounded-xl text-charcoal focus:border-teal focus:outline-none" onchange="updateCalculation()">
+                        <option value="1500">Less than 1,500 sq ft</option>
+                        <option value="2000" selected>1,500 - 2,500 sq ft</option>
+                        <option value="3000">2,500 - 3,500 sq ft</option>
+                        <option value="4000">More than 3,500 sq ft</option>
+                    </select>
+                </div>
+
+                <div class="bg-teal rounded-xl p-6 text-white">
+                    <h4 class="font-heading text-lg mb-4">Your Estimated Savings</h4>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p class="text-white/70 text-sm">Monthly</p>
+                            <p id="monthlySavings" class="text-2xl font-heading">$140</p>
+                        </div>
+                        <div>
+                            <p class="text-white/70 text-sm">Annual</p>
+                            <p id="annualSavings" class="text-2xl font-heading">$1,680</p>
+                        </div>
+                        <div>
+                            <p class="text-white/70 text-sm">25-Year</p>
+                            <p id="totalSavings" class="text-2xl font-heading">$42,000</p>
+                        </div>
+                        <div>
+                            <p class="text-white/70 text-sm">System Size</p>
+                            <p id="systemSize" class="text-2xl font-heading">8.5 kW</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 pt-6">
+                    <h4 class="font-heading text-lg text-charcoal mb-4">Get Your Free Quote</h4>
+                    <div class="space-y-4">
+                        <input type="text" placeholder="Full Name" class="w-full p-4 bg-offwhite border border-gray-200 rounded-xl text-charcoal focus:border-teal focus:outline-none">
+                        <input type="email" placeholder="Email" class="w-full p-4 bg-offwhite border border-gray-200 rounded-xl text-charcoal focus:border-teal focus:outline-none">
+                        <input type="tel" placeholder="Phone" class="w-full p-4 bg-offwhite border border-gray-200 rounded-xl text-charcoal focus:border-teal focus:outline-none">
+                        <button class="w-full btn-primary justify-center">
+                            Get My Free Quote
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons with retry
+        function initIcons() {
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initScrollReveal();
+        });
+
+        // Scroll reveal
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach(reveal => observer.observe(reveal));
+        }
+
+        // Calculator
+        function openCalculator() {
+            document.getElementById('calculatorModal').classList.add('open');
+            document.getElementById('calculatorOverlay').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCalculator() {
+            document.getElementById('calculatorModal').classList.remove('open');
+            document.getElementById('calculatorOverlay').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function updateCalculation() {
+            const bill = parseInt(document.getElementById('billSlider').value);
+            const homeSize = parseInt(document.getElementById('homeSize').value);
+            document.getElementById('billValue').textContent = '$' + bill;
+
+            const savingsRate = 0.7;
+            const monthlySavings = Math.round(bill * savingsRate);
+            const annualSavings = monthlySavings * 12;
+            const totalSavings = annualSavings * 25;
+            const systemSize = (homeSize / 300).toFixed(1);
+
+            document.getElementById('monthlySavings').textContent = '$' + monthlySavings;
+            document.getElementById('annualSavings').textContent = '$' + annualSavings.toLocaleString();
+            document.getElementById('totalSavings').textContent = '$' + totalSavings.toLocaleString();
+            document.getElementById('systemSize').textContent = systemSize + ' kW';
+        }
+
+        // FAQ
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const wasActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(faq => faq.classList.remove('active'));
+            if (!wasActive) item.classList.add('active');
+        }
+
+        // Close on escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeCalculator();
+        });
+    </script>
+</body>
+</html>

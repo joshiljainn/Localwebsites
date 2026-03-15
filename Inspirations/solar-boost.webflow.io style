@@ -1,0 +1,111 @@
+element.style {
+}
+.h-hero-content-wrapper {
+    z-index: 1;
+    grid-row-gap: 2rem;
+    flex-flow: wrap;
+    place-content: flex-end space-between;
+    align-items: flex-end;
+    height: 100%;
+    padding-bottom: 3.75rem;
+    display: flex;
+    position: relative;
+}
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+* {
+    box-sizing: border-box;
+}
+user agent stylesheet
+div {
+    display: block;
+    unicode-bidi: isolate;
+}
+body {
+    background-color: var(--colors--white);
+    color: var(--colors--black);
+    letter-spacing: -.5px;
+    font-family: Manrope Variable Font, sans-serif;
+    font-size: 1.125rem;
+    line-height: 150%;
+}
+body {
+    color: #333;
+    background-color: #fff;
+    min-height: 100%;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+}
+style attribute {
+    --vsc-domain: "solar-boost.webflow.io";
+}
+:root {
+    --colors--white: white;
+    --colors--black: #1e1e1e;
+    --colors--grey: #f4f4f4;
+    --colors--blue: #3b8aff;
+    --colors--green: #5fd55e;
+    --colors--color: #79c8ff;
+}
+@media screen and (max-width: 1440px) {
+    html {
+        font-size: calc(0.8126951092611863rem + 0.20811654526534862vw);
+    }
+}
+@media screen and (max-width: 1920px) {
+    html {
+        font-size: calc(0.625rem + 0.41666666666666674vw);
+    }
+}
+html {
+    font-size: calc(0.625rem + 0.41666666666666663vw);
+}
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    font-family: sans-serif;
+}
+::selection {
+    background: #000000;
+    color: #FFFFFF;
+    text-shadow: none;
+}
+::selection {
+    background: #000000;
+    color: #d9bbbb;
+    text-shadow: none;
+}
+::selection {
+    background: #000000;
+    color: #FFFFFF;
+    text-shadow: none;
+}
+::selection {
+    background: #000000;
+    color: #FFFFFF;
+    text-shadow: none;
+}
+::selection {
+    background: #000000;
+    color: #FFFFFF;
+    text-shadow: none;
+}
+::selection {
+    background: #000000;
+    color: #FFFFFF;
+    text-shadow: none;
+}
+::selection {
+    background: #000000;
+    color: #FFFFFF;
+    text-shadow: none;
+}
+::selection {
+    background: #000000;
+    color: #FFFFFF;
+    text-shadow: none;
+}

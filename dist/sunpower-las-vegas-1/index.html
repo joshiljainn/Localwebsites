@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Panels in Las Vegas | SunPower Las Vegas 1</title>
+    <meta name="description" content="Save up to 70% on your electric bill with solar panels in Las Vegas. Free consultation. 102+ happy homeowners.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'solar': {
+                            900: '#0B1221',
+                            800: '#152142',
+                            700: '#1E293B',
+                            accent: '#F59E0B',
+                            'accent-hover': '#F97316',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* Base animations */
+        .hero-word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-word.animate {
+            animation: heroWordReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes heroWordReveal {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .animate-fade-up.animate {
+            animation: fadeSlideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+        }
+
+        .animate-fade-in.animate {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Card hover effects */
+        .card-hover {
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(249, 115, 22, 0.15);
+        }
+
+        /* Number bounce animation */
+        .animate-bounce-subtle {
+            animation: bounceSubtle 2s ease-in-out infinite;
+        }
+
+        @keyframes bounceSubtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Range slider styling */
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #1E293B;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #F59E0B, #F97316);
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(249, 115, 22, 0.4);
+            transition: transform 0.2s;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        /* Marquee animation */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: inline-flex;
+            animation: marquee 30s linear infinite;
+        }
+
+        .marquee-container:hover .marquee-content {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Scroll reveal */
+        .scroll-reveal {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gradient text */
+        .text-gradient {
+            background: linear-gradient(135deg, #F59E0B, #F97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glass effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0B1221;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F59E0B;
+        }
+    </style>
+</head>
+<body class="font-body bg-solar-900 text-white antialiased overflow-x-hidden">
+
+    <!-- Trust Bar -->
+    <div class="fixed top-0 left-0 right-0 z-50 bg-solar-900/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex items-center justify-center gap-6 sm:gap-8 text-xs sm:text-sm">
+                <div class="flex items-center gap-1.5 sm:gap-2 text-slate-300">
+                    <i class="fa-solid fa-star sm: sm: text-amber-400"></i>
+                    <span class="font-medium text-white">102+</span>
+                    <span class="hidden sm:inline">Happy Homeowners</span>
+                </div>
+                <div class="flex items-center gap-1.5 sm:gap-2 text-slate-300">
+                    <i class="fa-solid fa-location-dot sm: sm: text-amber-400"></i>
+                    <span class="hidden sm:inline">Serving</span> Las Vegas <span class="hidden sm:inline">since 2019</span>
+                </div>
+                <div class="flex items-center gap-1.5 sm:gap-2 text-slate-300">
+                    <i class="fa-solid fa-arrow-trend-down sm: sm: text-green-400"></i>
+                    <span class="hidden sm:inline">Avg. savings</span>
+                    <span class="font-medium text-white">$249</span><span class="hidden sm:inline">/year</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen pt-20 flex items-center">
+        <!-- Background -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-solar-900 via-solar-800 to-solar-900"></div>
+            <div class="absolute top-0 right-0 w-full h-full bg-gradient-radial from-amber-500/10 via-transparent to-transparent opacity-50"></div>
+            <div class="absolute bottom-0 left-0 w-1/2 h-1/2 bg-gradient-radial from-orange-500/5 via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+            <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <!-- Left Content -->
+                <div class="space-y-6 sm:space-y-8 text-center lg:text-left">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-sm font-medium animate-fade-in" style="animation-delay: 0.1s; animation-fill-mode: forwards;">
+                        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                        Limited: 30% Federal Tax Credit
+                    </div>
+
+                    <!-- Headline -->
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight">
+                        <span class="hero-word" style="animation-delay: 0.2s;">Slash</span>
+                        <span class="hero-word" style="animation-delay: 0.3s;">Your</span><br class="hidden sm:block">
+                        <span class="hero-word text-gradient" style="animation-delay: 0.4s;">Electric</span>
+                        <span class="hero-word text-gradient" style="animation-delay: 0.5s;">Bill</span><br class="hidden sm:block">
+                        <span class="hero-word" style="animation-delay: 0.6s;">by</span>
+                        <span class="hero-word text-amber-400" style="animation-delay: 0.7s;">70%</span>
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="text-lg sm:text-xl text-slate-400 max-w-lg mx-auto lg:mx-0 leading-relaxed animate-fade-up" style="animation-delay: 0.8s; animation-fill-mode: forwards;">
+                        Las Vegas homeowners are eliminating their electric bills with solar. See exactly how much you'll save in 30 seconds.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
+                        <button onclick="openCalculator()"
+                                class="group inline-flex items-center justify-center gap-2 sm:gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl text-base sm:text-lg font-semibold text-white bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 transition-all duration-300 shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 hover:scale-[1.02] active:scale-[0.98]">
+                            <i class="fa-solid fa-calculator"></i>
+                            Calculate Your Savings
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        <a href="tel:(891) 337-6320"
+                           class="inline-flex items-center justify-center gap-2 sm:gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl text-base sm:text-lg font-semibold text-white border-2 border-white/20 hover:border-amber-500/50 hover:bg-amber-500/5 transition-all duration-300">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="hidden sm:inline">(891) 337-6320</span>
+                            <span class="sm:hidden">Call Now</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust badges -->
+                    <div class="flex flex-wrap gap-3 sm:gap-4 pt-2 justify-center lg:justify-start">
+                        <div class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg glass">
+                            <div class="flex text-amber-400 text-sm">★★★★★</div>
+                            <span class="text-xs sm:text-sm text-slate-300">Google Reviews</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg glass">
+                            <i class="fa-solid fa-shield sm: sm: text-amber-400"></i>
+                            <span class="text-xs sm:text-sm text-slate-300">Licensed & Insured</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content - Hero Image -->
+                <div class="relative lg:h-[500px]">
+                    <div class="absolute inset-0 bg-gradient-to-r from-amber-500/20 to-orange-500/20 rounded-2xl sm:rounded-3xl blur-3xl"></div>
+                    <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl shadow-amber-500/10">
+                        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&h=600&fit=crop"
+                             alt="Solar panels on modern home"
+                             class="w-full h-[300px] sm:h-[400px] lg:h-full object-cover">
+                        <!-- Floating stats card -->
+                        <div class="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 p-4 sm:p-6 rounded-xl glass">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs sm:text-sm text-slate-400">Typical Las Vegas Home</p>
+                                    <p class="text-xl sm:text-2xl font-bold text-white">$0 Electric Bill</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs sm:text-sm text-green-400">Monthly Savings</p>
+                                    <p class="text-xl sm:text-2xl font-bold text-green-400">$249</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Ticker -->
+    <section class="py-8 bg-solar-800 border-y border-white/10 overflow-hidden">
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <!-- First set -->
+                <div class="flex items-center gap-8 px-4">
+                    <div class="flex items-center gap-3 glass px-4 py-3 rounded-full">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-sm font-bold text-white">MJ</div>
+                        <div class="text-sm">
+                            <span class="text-white font-medium">"Saved $2,400 in year one!"</span>
+                            <span class="text-slate-400">— Michael J., Las Vegas</span>
+                        </div>
+                        <div class="flex text-amber-400 text-xs">★★★★★</div>
+                    </div>
+                    <div class="flex items-center gap-3 glass px-4 py-3 rounded-full">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-sm font-bold text-white">SR</div>
+                        <div class="text-sm">
+                            <span class="text-white font-medium">"Best investment we ever made"</span>
+                            <span class="text-slate-400">— Sarah R., Las Vegas</span>
+                        </div>
+                        <div class="flex text-amber-400 text-xs">★★★★★</div>
+                    </div>
+                    <div class="flex items-center gap-3 glass px-4 py-3 rounded-full">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-sm font-bold text-white">DK</div>
+                        <div class="text-sm">
+                            <span class="text-white font-medium">"Professional install in 1 day"</span>
+                            <span class="text-slate-400">— David K., Las Vegas</span>
+                        </div>
+                        <div class="flex text-amber-400 text-xs">★★★★★</div>
+                    </div>
+                    <div class="flex items-center gap-3 glass px-4 py-3 rounded-full">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-sm font-bold text-white">AL</div>
+                        <div class="text-sm">
+                            <span class="text-white font-medium">"Zero electric bill since March"</span>
+                            <span class="text-slate-400">— Amanda L., Las Vegas</span>
+                        </div>
+                        <div class="flex text-amber-400 text-xs">★★★★★</div>
+                    </div>
+                </div>
+                <!-- Duplicate for seamless loop -->
+                <div class="flex items-center gap-8 px-4">
+                    <div class="flex items-center gap-3 glass px-4 py-3 rounded-full">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-sm font-bold text-white">MJ</div>
+                        <div class="text-sm">
+                            <span class="text-white font-medium">"Saved $2,400 in year one!"</span>
+                            <span class="text-slate-400">— Michael J., Las Vegas</span>
+                        </div>
+                        <div class="flex text-amber-400 text-xs">★★★★★</div>
+                    </div>
+                    <div class="flex items-center gap-3 glass px-4 py-3 rounded-full">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-sm font-bold text-white">SR</div>
+                        <div class="text-sm">
+                            <span class="text-white font-medium">"Best investment we ever made"</span>
+                            <span class="text-slate-400">— Sarah R., Las Vegas</span>
+                        </div>
+                        <div class="flex text-amber-400 text-xs">★★★★★</div>
+                    </div>
+                    <div class="flex items-center gap-3 glass px-4 py-3 rounded-full">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-sm font-bold text-white">DK</div>
+                        <div class="text-sm">
+                            <span class="text-white font-medium">"Professional install in 1 day"</span>
+                            <span class="text-slate-400">— David K., Las Vegas</span>
+                        </div>
+                        <div class="flex text-amber-400 text-xs">★★★★★</div>
+                    </div>
+                    <div class="flex items-center gap-3 glass px-4 py-3 rounded-full">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-sm font-bold text-white">AL</div>
+                        <div class="text-sm">
+                            <span class="text-white font-medium">"Zero electric bill since March"</span>
+                            <span class="text-slate-400">— Amanda L., Las Vegas</span>
+                        </div>
+                        <div class="flex text-amber-400 text-xs">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem/Solution Section -->
+    <section class="py-16 sm:py-24 bg-solar-900 relative scroll-reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 sm:mb-6">
+                    Utility Rates Keep <span class="text-amber-400">Climbing</span>
+                </h2>
+                <p class="text-lg sm:text-xl text-slate-400">
+                    Las Vegas homeowners have seen electricity rates increase 47% in the last 5 years. Meanwhile, solar costs have dropped 70%.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Card 1 -->
+                <div class="card-hover p-6 sm:p-8 rounded-2xl bg-solar-800 border border-white/10">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-red-500/10 flex items-center justify-center mb-5 sm:mb-6">
+                        <i class="fa-solid fa-arrow-trend-up sm: sm: text-red-400"></i>
+                    </div>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2 sm:mb-3">Rates Up 47%</h3>
+                    <p class="text-sm sm:text-base text-slate-400">Las Vegas utility rates have increased every year for the past decade with no end in sight.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card-hover p-6 sm:p-8 rounded-2xl bg-solar-800 border border-white/10">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-orange-500/10 flex items-center justify-center mb-5 sm:mb-6">
+                        <i class="fa-solid fa-circle sm: sm: text-orange-400"></i>
+                    </div>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2 sm:mb-3">$200+ Monthly</h3>
+                    <p class="text-sm sm:text-base text-slate-400">Average Las Vegas homeowners now pay over $200/month. That's $2,400+ every year.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card-hover p-6 sm:p-8 rounded-2xl bg-solar-800 border border-white/10">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-green-500/10 flex items-center justify-center mb-5 sm:mb-6">
+                        <i class="fa-solid fa-circle-check sm: sm: text-green-400"></i>
+                    </div>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2 sm:mb-3">The Solution</h3>
+                    <p class="text-sm sm:text-base text-slate-400">Solar locks in your rate. No more surprise bills. No more rate hikes. Ever.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-16 sm:py-24 bg-solar-800 relative overflow-hidden scroll-reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-16">
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4">
+                    Going Solar is <span class="text-amber-400">Simple</span>
+                </h2>
+                <p class="text-lg sm:text-xl text-slate-400">Three steps to energy independence</p>
+            </div>
+
+            <div class="relative">
+                <!-- Connecting line -->
+                <div class="hidden lg:block absolute top-16 left-[16%] right-[16%] h-0.5 bg-white/10"></div>
+
+                <div class="grid md:grid-cols-3 gap-8 sm:gap-12">
+                    <!-- Step 1 -->
+                    <div class="relative text-center">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center mx-auto mb-5 sm:mb-6 text-2xl sm:text-3xl font-bold text-white relative z-10 shadow-lg shadow-amber-500/30 animate-bounce-subtle">
+                            1
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2 sm:mb-3">Free Consultation</h3>
+                        <p class="text-sm sm:text-base text-slate-400 px-4">We analyze your roof, sun exposure, and current bill to design your custom system.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative text-center">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center mx-auto mb-5 sm:mb-6 text-2xl sm:text-3xl font-bold text-white relative z-10 shadow-lg shadow-amber-500/30 animate-bounce-subtle" style="animation-delay: 0.2s;">
+                            2
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2 sm:mb-3">Expert Install</h3>
+                        <p class="text-sm sm:text-base text-slate-400 px-4">Our certified team installs your panels in 1-2 days. We handle all permits and paperwork.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative text-center">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center mx-auto mb-5 sm:mb-6 text-2xl sm:text-3xl font-bold text-white relative z-10 shadow-lg shadow-amber-500/30 animate-bounce-subtle" style="animation-delay: 0.4s;">
+                            3
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2 sm:mb-3">Start Saving</h3>
+                        <p class="text-sm sm:text-base text-slate-400 px-4">Your system goes live. You start saving immediately. We monitor everything 24/7.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 sm:py-24 bg-solar-900 scroll-reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-16">
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4">
+                    Las Vegas Homeowners Love Us
+                </h2>
+                <div class="flex items-center justify-center gap-2 text-amber-400 text-xl sm:text-2xl">
+                    ★★★★★
+                    <span class="text-white text-base sm:text-lg ml-2 font-medium">102+ 5-Star Reviews</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Testimonial 1 -->
+                <div class="card-hover relative p-6 sm:p-8 rounded-2xl bg-solar-800 border border-white/10 overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative">
+                        <div class="flex text-amber-400 mb-3 sm:mb-4 text-base sm:text-lg">★★★★★</div>
+                        <p class="text-slate-300 mb-5 sm:mb-6 text-base sm:text-lg leading-relaxed">"Our electric bill went from $287 to $12. Best investment we've ever made. The team was professional and fast."</p>
+                        <div class="flex items-center gap-3 sm:gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-white font-bold text-sm sm:text-base">MJ</div>
+                            <div>
+                                <p class="text-white font-semibold text-sm sm:text-base">Michael J.</p>
+                                <p class="text-slate-500 text-xs sm:text-sm">Las Vegas, NV</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="card-hover relative p-6 sm:p-8 rounded-2xl bg-solar-800 border border-white/10 overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative">
+                        <div class="flex text-amber-400 mb-3 sm:mb-4 text-base sm:text-lg">★★★★★</div>
+                        <p class="text-slate-300 mb-5 sm:mb-6 text-base sm:text-lg leading-relaxed">"I was skeptical but the numbers don't lie. 18 months in and we've saved over $4,000. Wish we did it sooner."</p>
+                        <div class="flex items-center gap-3 sm:gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-white font-bold text-sm sm:text-base">SR</div>
+                            <div>
+                                <p class="text-white font-semibold text-sm sm:text-base">Sarah R.</p>
+                                <p class="text-slate-500 text-xs sm:text-sm">Las Vegas, NV</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="card-hover relative p-6 sm:p-8 rounded-2xl bg-solar-800 border border-white/10 overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative">
+                        <div class="flex text-amber-400 mb-3 sm:mb-4 text-base sm:text-lg">★★★★★</div>
+                        <p class="text-slate-300 mb-5 sm:mb-6 text-base sm:text-lg leading-relaxed">"SunPower Las Vegas 1 made the whole process easy. They explained everything, no pressure, and the install was done in one day."</p>
+                        <div class="flex items-center gap-3 sm:gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-white font-bold text-sm sm:text-base">DK</div>
+                            <div>
+                                <p class="text-white font-semibold text-sm sm:text-base">David K.</p>
+                                <p class="text-slate-500 text-xs sm:text-sm">Las Vegas, NV</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 sm:py-24 bg-solar-800 scroll-reveal">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-12">
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4">Common Questions</h2>
+                <p class="text-lg sm:text-xl text-slate-400">Everything you need to know about going solar</p>
+            </div>
+
+            <div class="space-y-3 sm:space-y-4" id="faq-container">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item rounded-xl bg-solar-900 border border-white/10 overflow-hidden">
+                    <button class="faq-toggle w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white text-base sm:text-lg pr-4">How much can I actually save with solar panels?</span>
+                        <i class="fa-solid fa-plus text-amber-400 faq-icon transition-transform duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 sm:px-6 pb-4 sm:pb-5">
+                        <p class="text-slate-400 text-sm sm:text-base">Most Las Vegas homeowners save between $1,500 and $2,500 per year on their electric bills. Over 25 years, that adds up to $40,000-$60,000 in savings. Your exact savings depend on your roof size, sun exposure, and current energy usage.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item rounded-xl bg-solar-900 border border-white/10 overflow-hidden">
+                    <button class="faq-toggle w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white text-base sm:text-lg pr-4">How long does installation take?</span>
+                        <i class="fa-solid fa-plus text-amber-400 faq-icon transition-transform duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 sm:px-6 pb-4 sm:pb-5">
+                        <p class="text-slate-400 text-sm sm:text-base">The actual installation takes 1-2 days. However, the full process from signing to activation typically takes 4-8 weeks due to permits, inspections, and utility approval. We handle all the paperwork and keep you updated every step of the way.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item rounded-xl bg-solar-900 border border-white/10 overflow-hidden">
+                    <button class="faq-toggle w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white text-base sm:text-lg pr-4">What about the 30% federal tax credit?</span>
+                        <i class="fa-solid fa-plus text-amber-400 faq-icon transition-transform duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 sm:px-6 pb-4 sm:pb-5">
+                        <p class="text-slate-400 text-sm sm:text-base">The federal government offers a 30% tax credit on the total cost of your solar system. For a $20,000 system, that's $6,000 back on your taxes. This credit is set to decrease in coming years, so now is the best time to go solar.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item rounded-xl bg-solar-900 border border-white/10 overflow-hidden">
+                    <button class="faq-toggle w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white text-base sm:text-lg pr-4">Will solar panels damage my roof?</span>
+                        <i class="fa-solid fa-plus text-amber-400 faq-icon transition-transform duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 sm:px-6 pb-4 sm:pb-5">
+                        <p class="text-slate-400 text-sm sm:text-base">No. When installed by professionals (like us), solar panels actually protect the portion of roof they cover. We use industry-leading mounting systems and waterproof sealing. Your roof warranty remains intact, and we provide a 10-year workmanship warranty.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="faq-item rounded-xl bg-solar-900 border border-white/10 overflow-hidden">
+                    <button class="faq-toggle w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white text-base sm:text-lg pr-4">What happens if I sell my home?</span>
+                        <i class="fa-solid fa-plus text-amber-400 faq-icon transition-transform duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 sm:px-6 pb-4 sm:pb-5">
+                        <p class="text-slate-400 text-sm sm:text-base">Solar panels increase your home's value by an average of 4.1%. Most buyers see solar as a major selling point since they'll inherit lower electric bills. The system is fully transferable, and we can help explain the benefits to potential buyers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Modal -->
+    <div id="calculator-modal" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity duration-300" onclick="closeCalculator()"></div>
+
+        <!-- Modal Content -->
+        <div class="absolute inset-y-0 right-0 w-full max-w-2xl bg-solar-900 shadow-2xl transform translate-x-full transition-transform duration-500 ease-out" id="calculator-panel">
+            <div class="h-full overflow-y-auto">
+                <!-- Header -->
+                <div class="sticky top-0 z-10 bg-solar-900 border-b border-white/10 px-5 sm:px-8 py-5 sm:py-6 flex items-center justify-between">
+                    <div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Solar Savings Calculator</h2>
+                        <p class="text-slate-400 text-sm sm:text-base">See how much you could save</p>
+                    </div>
+                    <button onclick="closeCalculator()" class="p-2 rounded-lg hover:bg-white/10 transition-colors">
+                        <i class="fa-solid fa-xmark sm: sm: text-slate-400"></i>
+                    </button>
+                </div>
+
+                <!-- Form -->
+                <div class="px-5 sm:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
+                    <!-- Monthly Bill Slider -->
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-3">
+                            Monthly Electric Bill: <span class="text-amber-400 font-bold text-base sm:text-lg" id="bill-display">$200</span>
+                        </label>
+                        <input type="range" min="50" max="500" value="200" step="10"
+                               class="w-full h-2 bg-solar-700 rounded-lg appearance-none cursor-pointer"
+                               id="bill-slider" oninput="updateCalculator()">
+                        <div class="flex justify-between text-xs text-slate-500 mt-2">
+                            <span>$50</span>
+                            <span>$500+</span>
+                        </div>
+                    </div>
+
+                    <!-- Home Size -->
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-3">Home Size (sq ft)</label>
+                        <select id="home-size" onchange="updateCalculator()"
+                                class="w-full px-4 py-3 rounded-xl bg-solar-800 border border-white/10 text-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all">
+                            <option value="1500">Under 1,500 sq ft</option>
+                            <option value="2000" selected>1,500 - 2,500 sq ft</option>
+                            <option value="3000">2,500 - 3,500 sq ft</option>
+                            <option value="4000">Over 3,500 sq ft</option>
+                        </select>
+                    </div>
+
+                    <!-- Roof Type -->
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-3">Roof Type</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="roof-type" value="shingle" checked
+                                       class="hidden peer" onchange="updateCalculator()">
+                                <div class="px-3 sm:px-4 py-3 rounded-xl bg-solar-800 border border-white/10 text-center peer-checked:border-amber-500 peer-checked:bg-amber-500/10 transition-all">
+                                    <i class="fa-solid fa-house sm: sm: mx-auto mb-1 text-slate-400 peer-checked:text-amber-400"></i>
+                                    <span class="text-xs sm:text-sm text-slate-300 peer-checked:text-white">Shingle</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="roof-type" value="tile"
+                                       class="hidden peer" onchange="updateCalculator()">
+                                <div class="px-3 sm:px-4 py-3 rounded-xl bg-solar-800 border border-white/10 text-center peer-checked:border-amber-500 peer-checked:bg-amber-500/10 transition-all">
+                                    <i class="fa-solid fa-layer-group sm: sm: mx-auto mb-1 text-slate-400 peer-checked:text-amber-400"></i>
+                                    <span class="text-xs sm:text-sm text-slate-300 peer-checked:text-white">Tile</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="roof-type" value="metal"
+                                       class="hidden peer" onchange="updateCalculator()">
+                                <div class="px-3 sm:px-4 py-3 rounded-xl bg-solar-800 border border-white/10 text-center peer-checked:border-amber-500 peer-checked:bg-amber-500/10 transition-all">
+                                    <i class="fa-solid fa-shield sm: sm: mx-auto mb-1 text-slate-400 peer-checked:text-amber-400"></i>
+                                    <span class="text-xs sm:text-sm text-slate-300 peer-checked:text-white">Metal</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="roof-type" value="flat"
+                                       class="hidden peer" onchange="updateCalculator()">
+                                <div class="px-3 sm:px-4 py-3 rounded-xl bg-solar-800 border border-white/10 text-center peer-checked:border-amber-500 peer-checked:bg-amber-500/10 transition-all">
+                                    <i class="fa-solid fa-circle sm: sm: mx-auto mb-1 text-slate-400 peer-checked:text-amber-400"></i>
+                                    <span class="text-xs sm:text-sm text-slate-300 peer-checked:text-white">Flat</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Results Panel -->
+                    <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-amber-500/10 to-orange-500/10 border border-amber-500/20">
+                        <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-4">Your Estimated Savings</h3>
+                        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                            <div>
+                                <p class="text-xs sm:text-sm text-slate-400">Monthly Savings</p>
+                                <p class="text-2xl sm:text-3xl font-bold text-green-400" id="monthly-savings">$140</p>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm text-slate-400">Annual Savings</p>
+                                <p class="text-2xl sm:text-3xl font-bold text-green-400" id="annual-savings">$1,680</p>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm text-slate-400">25-Year Savings</p>
+                                <p class="text-2xl sm:text-3xl font-bold text-green-400" id="lifetime-savings">$42,000</p>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm text-slate-400">System Size</p>
+                                <p class="text-2xl sm:text-3xl font-bold text-white" id="system-size">6.5 kW</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-white/10">
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-400 text-sm">Payback Period</span>
+                                <span class="text-lg sm:text-xl font-bold text-amber-400" id="payback-period">6.2 years</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lead Form -->
+                    <form class="space-y-3 sm:space-y-4" onsubmit="handleFormSubmit(event)">
+                        <h3 class="font-display text-lg sm:text-xl font-bold text-white">Get Your Free Quote</h3>
+                        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                            <input type="text" name="firstName" placeholder="First Name" required
+                                   class="w-full px-4 py-3 rounded-xl bg-solar-800 border border-white/10 text-white placeholder-slate-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all text-sm sm:text-base">
+                            <input type="text" name="lastName" placeholder="Last Name" required
+                                   class="w-full px-4 py-3 rounded-xl bg-solar-800 border border-white/10 text-white placeholder-slate-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all text-sm sm:text-base">
+                        </div>
+                        <input type="email" name="email" placeholder="Email Address" required
+                               class="w-full px-4 py-3 rounded-xl bg-solar-800 border border-white/10 text-white placeholder-slate-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all text-sm sm:text-base">
+                        <input type="tel" name="phone" placeholder="Phone Number" required
+                               class="w-full px-4 py-3 rounded-xl bg-solar-800 border border-white/10 text-white placeholder-slate-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all text-sm sm:text-base">
+                        <input type="text" name="address" placeholder="Street Address" required
+                               class="w-full px-4 py-3 rounded-xl bg-solar-800 border border-white/10 text-white placeholder-slate-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all text-sm sm:text-base">
+
+                        <button type="submit"
+                                class="w-full py-3.5 sm:py-4 rounded-xl text-base sm:text-lg font-semibold text-white bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 transition-all duration-300 shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-circle sm: sm:"></i>
+                            Get My Free Quote
+                        </button>
+
+                        <p class="text-center text-xs sm:text-sm text-slate-500">
+                            By submitting, you agree to be contacted about solar solutions.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-solar-900 border-t border-white/10 py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 sm:gap-12 mb-10 sm:mb-12">
+                <!-- Company Info -->
+                <div class="md:col-span-2">
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3 sm:mb-4">SunPower Las Vegas 1</h3>
+                    <p class="text-slate-400 mb-4 sm:mb-6 max-w-md text-sm sm:text-base">Helping Las Vegas homeowners save money and go green since 2019. Licensed, insured, and trusted by 102+ happy customers.</p>
+                    <div class="flex items-center gap-3 sm:gap-4">
+                        <a href="#" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
+                            <i class="fa-solid fa-facebook sm: sm: text-slate-400"></i>
+                        </a>
+                        <a href="#" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
+                            <i class="fa-solid fa-instagram sm: sm: text-slate-400"></i>
+                        </a>
+                        <a href="#" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
+                            <i class="fa-solid fa-linkedin sm: sm: text-slate-400"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-white font-semibold mb-3 sm:mb-4 text-sm sm:text-base">Contact</h4>
+                    <ul class="space-y-2 sm:space-y-3 text-slate-400 text-sm sm:text-base">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-phone text-amber-400"></i>
+                            (891) 337-6320
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-amber-400"></i>
+                            Las Vegas, NV
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-clock text-amber-400"></i>
+                            Mon-Fri: 8am - 6pm
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-white font-semibold mb-3 sm:mb-4 text-sm sm:text-base">Services</h4>
+                    <ul class="space-y-2 sm:space-y-3 text-slate-400 text-sm sm:text-base">
+                        <li>Residential Solar</li>
+                        <li>Commercial Solar</li>
+                        <li>Battery Storage</li>
+                        <li>Solar Maintenance</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-6 sm:pt-8 flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4">
+                <p class="text-slate-500 text-xs sm:text-sm">&copy; 2026 SunPower Las Vegas 1. All rights reserved.</p>
+                <div class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-500">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky CTA Bar -->
+    <div id="sticky-cta" class="fixed bottom-0 left-0 right-0 z-40 bg-solar-900/95 backdrop-blur-md border-t border-white/10 transform translate-y-full transition-transform duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
+            <div class="flex items-center justify-between gap-3 sm:gap-4">
+                <div class="hidden sm:block">
+                    <p class="text-white font-semibold text-sm sm:text-base">Ready to start saving?</p>
+                    <p class="text-xs sm:text-sm text-slate-400">Join 102+ homeowners who've made the switch</p>
+                </div>
+                <div class="flex items-center gap-3 sm:gap-4 flex-1 sm:flex-none justify-end">
+                    <span class="text-slate-400 text-xs sm:text-sm hidden md:block">Free consultation</span>
+                    <button onclick="openCalculator()"
+                            class="px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 transition-all shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2 text-sm sm:text-base">
+                        Get Free Quote
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons with retry
+        function  {
+             else {
+                setTimeout(initIcons, 100);
+            }
+        }
+        
+
+        // Hero word animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const words = document.querySelectorAll('.hero-word');
+            words.forEach((word, index) => {
+                setTimeout(() => {
+                    word.classList.add('animate');
+                }, index * 100 + 200);
+            });
+
+            // Animate other elements
+            setTimeout(() => {
+                document.querySelectorAll('.animate-fade-in, .animate-fade-up').forEach(el => {
+                    el.classList.add('animate');
+                });
+            }, 100);
+
+            // Trigger scroll reveals
+            setTimeout(() => {
+                document.querySelectorAll('.scroll-reveal').forEach(el => {
+                    el.classList.add('revealed');
+                });
+            }, 300);
+        });
+
+        // Scroll reveal observer
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // Calculator Functions
+        function openCalculator() {
+            const modal = document.getElementById('calculator-modal');
+            const panel = document.getElementById('calculator-panel');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            setTimeout(() => {
+                panel.classList.remove('translate-x-full');
+            }, 10);
+        }
+
+        function closeCalculator() {
+            const modal = document.getElementById('calculator-modal');
+            const panel = document.getElementById('calculator-panel');
+
+            panel.classList.add('translate-x-full');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        function updateCalculator() {
+            const bill = parseInt(document.getElementById('bill-slider').value);
+            const homeSize = parseInt(document.getElementById('home-size').value);
+
+            // Calculate savings
+            const monthlySavings = Math.round(bill * 0.7);
+            const annualSavings = monthlySavings * 12;
+            const lifetimeSavings = annualSavings * 25;
+            const systemSize = Math.round((homeSize / 400) * 10) / 10;
+            const paybackPeriod = Math.round((systemSize * 1000) / annualSavings * 10) / 10;
+
+            // Update display
+            document.getElementById('bill-display').textContent = '$' + bill;
+            document.getElementById('monthly-savings').textContent = '$' + monthlySavings;
+            document.getElementById('annual-savings').textContent = '$' + annualSavings.toLocaleString();
+            document.getElementById('lifetime-savings').textContent = '$' + lifetimeSavings.toLocaleString();
+            document.getElementById('system-size').textContent = systemSize + ' kW';
+            document.getElementById('payback-period').textContent = paybackPeriod + ' years';
+        }
+
+        // Initialize calculator
+        updateCalculator();
+
+        // FAQ Accordion
+        function toggleFaq(button) {
+            const item = button.closest('.faq-item');
+            const content = item.querySelector('.faq-content');
+            const icon = item.querySelector('.faq-icon');
+            const isOpen = !content.classList.contains('hidden');
+
+            // Close all other FAQs
+            document.querySelectorAll('.faq-content').forEach(c => {
+                if (c !== content) {
+                    c.classList.add('hidden');
+                }
+            });
+            document.querySelectorAll('.faq-icon').forEach(i => {
+                if (i !== icon) {
+                    i.style.transform = 'rotate(0deg)';
+                }
+            });
+
+            // Toggle current
+            if (isOpen) {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(45deg)';
+            }
+        }
+
+        // Form submission
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your interest! This is a demo form. In production, this would send leads to your CRM.');
+            closeCalculator();
+        }
+
+        // Sticky CTA visibility on scroll
+        let lastScrollY = window.scrollY;
+        let ticking = false;
+
+        function updateStickyCTA() {
+            const cta = document.getElementById('sticky-cta');
+            const currentScrollY = window.scrollY;
+
+            // Show when scrolling up after scrolling down past hero
+            if (currentScrollY > window.innerHeight * 0.5 && currentScrollY < lastScrollY) {
+                cta.classList.remove('translate-y-full');
+            } else {
+                cta.classList.add('translate-y-full');
+            }
+
+            lastScrollY = currentScrollY;
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(updateStickyCTA);
+                ticking = true;
+            }
+        });
+
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCalculator();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HQ | Joshil's Command Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#faf8f5',
+                            100: '#f5f0e8',
+                            200: '#e8dcc8',
+                            300: '#d4c2a0',
+                            400: '#b89a6d',
+                            500: '#9c7c4a',
+                            600: '#7d6139',
+                            700: '#654d30',
+                            800: '#54402b',
+                            900: '#463625',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .glass-dark {
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .voice-wave {
+            animation: wave 1s ease-in-out infinite;
+        }
+        .voice-wave:nth-child(2) { animation-delay: 0.1s; }
+        .voice-wave:nth-child(3) { animation-delay: 0.2s; }
+        .voice-wave:nth-child(4) { animation-delay: 0.3s; }
+        .voice-wave:nth-child(5) { animation-delay: 0.4s; }
+        @keyframes wave {
+            0%, 100% { height: 8px; }
+            50% { height: 32px; }
+        }
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-in {
+            animation: slideIn 0.4s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-brand-50 via-white to-brand-100 min-h-screen text-slate-800 font-sans">
+    <div class="grain"></div>
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-display font-bold text-lg">
+                        HQ
+                    </div>
+                    <div>
+                        <h1 class="font-display font-semibold text-xl text-slate-900">Command Center</h1>
+                        <p class="text-xs text-slate-500">Joshil's workspace</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-sm font-medium text-slate-700" id="current-time">--:--</p>
+                        <p class="text-xs text-slate-500" id="current-date">---</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-brand-200 flex items-center justify-center text-brand-800 font-medium">
+                        JJ
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 pt-28 pb-12">
+        <!-- Welcome Section -->
+        <div class="mb-8">
+            <h2 class="font-display text-3xl text-slate-900 mb-2" id="greeting">Good morning</h2>
+            <p class="text-slate-600">What's the focus today?</p>
+        </div>
+
+        <!-- Tools Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- X Post Writer - Main Tool -->
+            <div class="lg:col-span-2 space-y-6">
+                <div class="glass rounded-2xl p-6 shadow-xl shadow-brand-200/50">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center text-white">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-semibold text-xl text-slate-900">X Post Writer</h3>
+                            <p class="text-sm text-slate-500">Write in your voice. Tell stories.</p>
+                        </div>
+                        <button onclick="showSuggestions()" class="ml-auto px-4 py-2 rounded-lg bg-brand-100 text-brand-700 text-sm font-medium hover:bg-brand-200 transition-colors">
+                            Need ideas?
+                        </button>
+                    </div>
+
+                    <!-- Input Section -->
+                    <div class="space-y-4">
+                        <div class="relative">
+                            <textarea
+                                id="post-input"
+                                placeholder="What's on your mind? Or hit the mic and talk it out..."
+                                class="w-full h-32 p-4 rounded-xl bg-white/50 border border-brand-200 focus:border-brand-400 focus:ring-2 focus:ring-brand-200 outline-none resize-none text-slate-700 placeholder:text-slate-400"
+                            ></textarea>
+                            <div class="absolute bottom-3 right-3 flex items-center gap-2">
+                                <button onclick="clearInput()" class="p-2 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors" title="Clear">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                </button>
+                                <button onclick="startVoiceInput()" id="voice-btn" class="p-2 rounded-lg text-brand-600 hover:bg-brand-100 transition-colors" title="Voice input">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Voice Recording Indicator -->
+                        <div id="voice-indicator" class="hidden flex items-center justify-center gap-2 py-4">
+                            <div class="voice-wave w-1 bg-brand-500 rounded-full"></div>
+                            <div class="voice-wave w-1 bg-brand-500 rounded-full"></div>
+                            <div class="voice-wave w-1 bg-brand-500 rounded-full"></div>
+                            <div class="voice-wave w-1 bg-brand-500 rounded-full"></div>
+                            <div class="voice-wave w-1 bg-brand-500 rounded-full"></div>
+                            <span class="ml-3 text-sm text-brand-600 font-medium">Listening...</span>
+                            <button onclick="stopVoiceInput()" class="ml-4 px-3 py-1 rounded-lg bg-red-100 text-red-600 text-sm hover:bg-red-200 transition-colors">Stop</button>
+                        </div>
+
+                        <!-- Context Tags -->
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs text-slate-500">Context:</span>
+                            <button onclick="addContext('building in public')" class="px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs hover:bg-brand-200 transition-colors">#buildinginpublic</button>
+                            <button onclick="addContext('AI journey')" class="px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs hover:bg-brand-200 transition-colors">#AIjourney</button>
+                            <button onclick="addContext('storytelling')" class="px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs hover:bg-brand-200 transition-colors">#storytelling</button>
+                            <button onclick="addContext('lessons learned')" class="px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs hover:bg-brand-200 transition-colors">#lessons</button>
+                        </div>
+
+                        <!-- Generate Button -->
+                        <button onclick="generatePosts()" id="generate-btn" class="w-full py-3 rounded-xl bg-slate-900 text-white font-medium hover:bg-slate-800 transition-all transform hover:scale-[1.02] active:scale-[0.98]">
+                            Generate Posts
+                        </button>
+                    </div>
+
+                    <!-- Generated Posts -->
+                    <div id="generated-posts" class="hidden mt-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-medium text-slate-700">Generated Options</h4>
+                            <span class="text-xs text-slate-500">Pick one to refine</span>
+                        </div>
+                        <div id="posts-container" class="space-y-3">
+                            <!-- Posts will be inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- Feedback Section -->
+                    <div id="feedback-section" class="hidden mt-6 pt-6 border-t border-brand-200">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-sm font-medium text-slate-700">How can I improve?</span>
+                            <span class="text-xs text-slate-500">Your feedback trains the system</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="giveFeedback('too_polished')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 text-sm hover:bg-slate-200 transition-colors">Too polished</button>
+                            <button onclick="giveFeedback('need_more_stakes')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 text-sm hover:bg-slate-200 transition-colors">Need more stakes</button>
+                            <button onclick="giveFeedback('too_long')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 text-sm hover:bg-slate-200 transition-colors">Too long</button>
+                            <button onclick="giveFeedback('not_my_voice')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 text-sm hover:bg-slate-200 transition-colors">Not my voice</button>
+                            <button onclick="giveFeedback('more_vulnerable')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 text-sm hover:bg-slate-200 transition-colors">More vulnerable</button>
+                            <button onclick="showCustomFeedback()" class="px-3 py-1.5 rounded-lg bg-brand-100 text-brand-700 text-sm hover:bg-brand-200 transition-colors">Custom...</button>
+                        </div>
+                        <div id="custom-feedback" class="hidden mt-3">
+                            <input type="text" id="custom-feedback-input" placeholder="Tell me what to change..." class="w-full px-4 py-2 rounded-lg border border-brand-200 focus:border-brand-400 outline-none text-sm">
+                            <button onclick="submitCustomFeedback()" class="mt-2 px-4 py-2 rounded-lg bg-brand-600 text-white text-sm hover:bg-brand-700 transition-colors">Submit Feedback</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory / Past Posts -->
+                <div class="glass rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-display font-semibold text-lg text-slate-900">Your Voice Memory</h3>
+                        <span class="text-xs text-slate-500" id="memory-count">Learning from 5 posts</span>
+                    </div>
+                    <div id="voice-memory" class="space-y-3 max-h-64 overflow-y-auto">
+                        <!-- Memory items will be populated -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- Claude Code Context -->
+                <div class="glass-dark rounded-2xl p-6 text-white">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-2 h-2 rounded-full bg-emerald-400"></div>
+                        <h3 class="font-semibold text-sm uppercase tracking-wide text-slate-300">Claude Code Context</h3>
+                    </div>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-start gap-2">
+                            <span class="text-emerald-400">-></span>
+                            <p class="text-slate-300">Building HQ Dashboard with X Post Writer</p>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-emerald-400">-></span>
+                            <p class="text-slate-300">Focus: storytelling over frameworks</p>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-emerald-400">-></span>
+                            <p class="text-slate-300">Voice: raw, vulnerable, line-break rhythm</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-700">
+                        <p class="text-xs text-slate-400">Last updated: <span id="last-updated">Just now</span></p>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="glass rounded-2xl p-6">
+                    <h3 class="font-display font-semibold text-lg text-slate-900 mb-4">This Week</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="text-center p-3 rounded-xl bg-brand-50">
+                            <p class="text-2xl font-display font-bold text-brand-700" id="posts-this-week">3</p>
+                            <p class="text-xs text-slate-500">Posts</p>
+                        </div>
+                        <div class="text-center p-3 rounded-xl bg-brand-50">
+                            <p class="text-2xl font-display font-bold text-brand-700" id="avg-engagement">--</p>
+                            <p class="text-xs text-slate-500">Engagement</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proactive Suggestions -->
+                <div class="glass rounded-2xl p-6" id="suggestions-panel">
+                    <h3 class="font-display font-semibold text-lg text-slate-900 mb-4">Ideas for You</h3>
+                    <div class="space-y-3">
+                        <button onclick="useSuggestion('progress_update')" class="w-full text-left p-3 rounded-xl bg-white/50 hover:bg-white transition-colors group">
+                            <p class="text-sm font-medium text-slate-700 group-hover:text-brand-700">Share your 90-day progress</p>
+                            <p class="text-xs text-slate-500 mt-1">Day 5 update — what's working, what's not</p>
+                        </button>
+                        <button onclick="useSuggestion('behind_scenes')" class="w-full text-left p-3 rounded-xl bg-white/50 hover:bg-white transition-colors group">
+                            <p class="text-sm font-medium text-slate-700 group-hover:text-brand-700">Behind the scenes</p>
+                            <p class="text-xs text-slate-500 mt-1">What you're actually building right now</p>
+                        </button>
+                        <button onclick="useSuggestion('community_question')" class="w-full text-left p-3 rounded-xl bg-white/50 hover:bg-white transition-colors group">
+                            <p class="text-sm font-medium text-slate-700 group-hover:text-brand-700">Ask your community</p>
+                            <p class="text-xs text-slate-500 mt-1">Genuine question to people on similar journey</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Drafts -->
+                <div class="glass rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-display font-semibold text-lg text-slate-900">Drafts</h3>
+                        <span class="text-xs text-brand-600 font-medium" id="drafts-count">0 saved</span>
+                    </div>
+                    <div id="drafts-list" class="space-y-2">
+                        <p class="text-sm text-slate-400 text-center py-4">No drafts yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Suggestions Modal -->
+    <div id="suggestions-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" onclick="hideSuggestions()"></div>
+        <div class="relative glass rounded-2xl p-6 max-w-md w-full max-h-[80vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display font-semibold text-xl text-slate-900">What to Write About?</h3>
+                <button onclick="hideSuggestions()" class="text-slate-400 hover:text-slate-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="space-y-3" id="all-suggestions">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        const AppData = {
+            posts: [],
+            feedback: [],
+            drafts: [],
+            voicePatterns: {
+                openers: ['okay so', 'been', 'genuinely', 'honestly'],
+                lineBreakStyle: 'frequent',
+                usesNumbersAsStakes: true,
+                selfAwareEmotions: ['shit scared', 'super excited', 'honestly'],
+                closesWithInvitation: true
+            },
+            pastPosts: [
+                {
+                    text: "okay so i've been building stuff for like... months now? openclaw, trading bots, random agents, all of it. and honestly i never really thought about the money part. like at all. i just kept building because it was fun and the tech was cool.",
+                    engagement: 'high',
+                    date: '2024-03-10'
+                },
+                {
+                    text: "been building for months. now getting serious about money. goal: $12k/month (10L INR) in 90 days. building in public. no secrets. starting at 110 followers. want 10k. sharing everything. wins, fails, numbers. follow along or watch me try.",
+                    engagement: 'high',
+                    date: '2024-03-10'
+                },
+                {
+                    text: "also if you're on a similar journey, hmu? like actually. i don't really know anyone doing this and it'd be cool to have people to talk to who get it 90 days. $12k/month. 10k followers. let's see what happens! I'm shit scared + super excited.",
+                    engagement: 'medium',
+                    date: '2024-03-10'
+                }
+            ]
+        };
+
+        // Suggestions data
+        const suggestions = [
+            { id: 'progress_update', title: '90-day progress check', desc: 'Day 5 — what is working, what is not', prompt: 'It is day 5 of my 90 day journey. Here is what I have learned so far...' },
+            { id: 'behind_scenes', title: 'Behind the scenes', desc: 'What you are actually building right now', prompt: 'Here is what I am actually working on when nobody is watching...' },
+            { id: 'community_question', title: 'Ask your community', desc: 'Genuine question for people on similar path', prompt: 'I have a genuine question for anyone building in public...' },
+            { id: 'fear_moment', title: 'The fear moment', desc: 'What you are scared of right now', prompt: 'I am going to be honest about what is actually scaring me...' },
+            { id: 'unexpected_win', title: 'Unexpected win', desc: 'Something that surprised you', prompt: 'Something happened today that I did not expect...' },
+            { id: 'tool_sharing', title: 'Tool you are loving', desc: 'Share something that is helping', prompt: 'This tool has been changing how I work lately...' },
+            { id: 'lesson_hard_way', title: 'Lesson learned', desc: 'Something you learned the hard way', prompt: 'I learned this lesson the hard way...' },
+            { id: 'morning_thought', title: 'Morning reflection', desc: 'What is on your mind today', prompt: 'Woke up thinking about...' }
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateTime();
+            setInterval(updateTime, 60000);
+            setGreeting();
+            populateVoiceMemory();
+            populateSuggestions();
+            loadDrafts();
+        });
+
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('current-date').textContent = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        }
+
+        function setGreeting() {
+            const hour = new Date().getHours();
+            let greeting = 'Good morning';
+            if (hour >= 12) greeting = 'Good afternoon';
+            if (hour >= 17) greeting = 'Good evening';
+            document.getElementById('greeting').textContent = greeting;
+        }
+
+        // Voice Input Simulation
+        let isRecording = false;
+        function startVoiceInput() {
+            isRecording = true;
+            document.getElementById('voice-indicator').classList.remove('hidden');
+            document.getElementById('post-input').placeholder = 'Listening... speak now';
+
+            // Simulate voice transcription after 3 seconds
+            setTimeout(() => {
+                if (isRecording) {
+                    const voiceTranscripts = [
+                        'I have been thinking about how AI is changing the way we create content...',
+                        'Something about storytelling that I realized today...',
+                        'The thing about building in public that nobody talks about...'
+                    ];
+                    const random = voiceTranscripts[Math.floor(Math.random() * voiceTranscripts.length)];
+                    document.getElementById('post-input').value = random;
+                    stopVoiceInput();
+                }
+            }, 3000);
+        }
+
+        function stopVoiceInput() {
+            isRecording = false;
+            document.getElementById('voice-indicator').classList.add('hidden');
+            document.getElementById('post-input').placeholder = "What is on your mind? Or hit the mic and talk it out...";
+        }
+
+        function clearInput() {
+            document.getElementById('post-input').value = '';
+            document.getElementById('generated-posts').classList.add('hidden');
+            document.getElementById('feedback-section').classList.add('hidden');
+        }
+
+        function addContext(tag) {
+            const input = document.getElementById('post-input');
+            const tagFormatted = '#' + tag.replace(/\s/g, '');
+            input.value = input.value + (input.value ? ' ' : '') + tagFormatted;
+        }
+
+        // Post Generation
+        function generatePosts() {
+            const input = document.getElementById('post-input').value.trim();
+            if (!input) {
+                alert('Enter something first');
+                return;
+            }
+
+            const btn = document.getElementById('generate-btn');
+            btn.textContent = 'Writing...';
+            btn.disabled = true;
+
+            // Simulate AI generation
+            setTimeout(() => {
+                const posts = generatePostVariations(input);
+                displayPosts(posts);
+                btn.textContent = 'Generate Posts';
+                btn.disabled = false;
+            }, 1500);
+        }
+
+        function generatePostVariations(input) {
+            // Analyze input and generate in Joshil's voice
+            const lowerInput = input.toLowerCase();
+            const isReflection = lowerInput.includes('think') || lowerInput.includes('realized');
+            const isUpdate = lowerInput.includes('build') || lowerInput.includes('work');
+
+            const variations = [];
+
+            // Variation 1: Raw and conversational
+            variations.push({
+                text: `okay so ${input.charAt(0).toLowerCase() + input.slice(1)}
+
+and honestly? i am not sure where this goes.
+
+but that is the point, right?
+
+staying open to what shows up.
+
+what about you — feeling uncertain about anything lately?`,
+                style: 'raw-conversational'
+            });
+
+            // Variation 2: With stakes
+            const dayNum = Math.floor(Math.random() * 30 + 1);
+            variations.push({
+                text: `day ${dayNum} of ${lowerInput.includes('of') ? lowerInput.split('of')[1].trim() : lowerInput}
+
+some days it feels like nothing is moving.
+other days, everything clicks.
+
+today? somewhere in between.
+
+but i am still here. still showing up.
+
+that is the win.`,
+                style: 'with-stakes'
+            });
+
+            // Variation 3: Invitation focused
+            const actionWord = isUpdate ? 'building' : 'thinking about';
+            const communityPhrase = isReflection ? 'grappling with similar questions' : 'on a similar journey';
+            variations.push({
+                text: `been ${actionWord} ${lowerInput.includes('about') ? lowerInput.split('about')[1].trim() : lowerInput}
+
+and i keep coming back to one question:
+
+what actually matters here?
+
+not the metrics. not the optics.
+the real stuff.
+
+if you are ${communityPhrase}, hmu.
+
+deeper conversations > surface level stuff.`,
+                style: 'invitation'
+            });
+
+            return variations;
+        }
+
+        function displayPosts(posts) {
+            const container = document.getElementById('posts-container');
+            container.innerHTML = '';
+
+            posts.forEach((post, index) => {
+                const div = document.createElement('div');
+                div.className = 'p-4 rounded-xl bg-white/70 border border-brand-200 hover:border-brand-400 transition-all cursor-pointer fade-in group';
+                div.style.animationDelay = (index * 0.1) + 's';
+                div.onclick = function() { selectPost(this); };
+
+                div.innerHTML = '<div class="flex items-start gap-3">' +
+                    '<span class="flex-shrink-0 w-6 h-6 rounded-full bg-brand-100 text-brand-700 text-xs font-medium flex items-center justify-center">' + (index + 1) + '</span>' +
+                    '<div class="flex-1">' +
+                        '<p class="text-slate-700 whitespace-pre-line text-sm leading-relaxed post-text"></p>' +
+                        '<div class="mt-3 flex items-center gap-2">' +
+                            '<span class="text-xs text-slate-400">Style: ' + post.style + '</span>' +
+                            '<span class="text-xs text-slate-400">•</span>' +
+                            '<span class="text-xs text-slate-400">' + post.text.length + ' chars</span>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="mt-3 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity selected-actions hidden">' +
+                    '<button onclick="event.stopPropagation(); copyPost(' + index + ')" class="px-3 py-1 rounded-lg bg-brand-100 text-brand-700 text-xs hover:bg-brand-200 transition-colors">Copy</button>' +
+                    '<button onclick="event.stopPropagation(); saveDraft(' + index + ')" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs hover:bg-slate-200 transition-colors">Save Draft</button>' +
+                '</div>';
+
+                // Set text content safely
+                div.querySelector('.post-text').textContent = post.text;
+                div.dataset.postIndex = index;
+                div.dataset.postText = post.text;
+                container.appendChild(div);
+            });
+
+            document.getElementById('generated-posts').classList.remove('hidden');
+            document.getElementById('feedback-section').classList.remove('hidden');
+        }
+
+        function selectPost(element) {
+            // Remove selection from all
+            document.querySelectorAll('#posts-container > div').forEach(function(el) {
+                el.classList.remove('ring-2', 'ring-brand-400', 'bg-brand-50');
+                const actions = el.querySelector('.selected-actions');
+                if (actions) actions.classList.add('hidden');
+            });
+
+            // Add selection to clicked
+            element.classList.add('ring-2', 'ring-brand-400', 'bg-brand-50');
+            const actions = element.querySelector('.selected-actions');
+            if (actions) actions.classList.remove('hidden');
+        }
+
+        function copyPost(index) {
+            const posts = document.querySelectorAll('#posts-container > div');
+            const text = posts[index].dataset.postText;
+            navigator.clipboard.writeText(text);
+            alert('Copied to clipboard!');
+        }
+
+        function saveDraft(index) {
+            const posts = document.querySelectorAll('#posts-container > div');
+            const text = posts[index].dataset.postText;
+            const draft = {
+                id: Date.now(),
+                text: text,
+                date: new Date().toISOString()
+            };
+            AppData.drafts.push(draft);
+            loadDrafts();
+        }
+
+        function loadDrafts() {
+            const container = document.getElementById('drafts-list');
+            if (AppData.drafts.length === 0) {
+                container.innerHTML = '<p class="text-sm text-slate-400 text-center py-4">No drafts yet</p>';
+                document.getElementById('drafts-count').textContent = '0 saved';
+                return;
+            }
+
+            document.getElementById('drafts-count').textContent = AppData.drafts.length + ' saved';
+            container.innerHTML = '';
+            AppData.drafts.forEach(function(draft) {
+                const div = document.createElement('div');
+                div.className = 'p-3 rounded-lg bg-white/50 text-sm text-slate-600 truncate hover:bg-white transition-colors cursor-pointer';
+                div.textContent = draft.text.substring(0, 50) + '...';
+                div.onclick = function() { loadDraft(draft.id); };
+                container.appendChild(div);
+            });
+        }
+
+        function loadDraft(id) {
+            const draft = AppData.drafts.find(function(d) { return d.id == id; });
+            if (draft) {
+                document.getElementById('post-input').value = draft.text;
+            }
+        }
+
+        // Feedback System
+        function giveFeedback(type) {
+            AppData.feedback.push({
+                type: type,
+                timestamp: Date.now(),
+                context: document.getElementById('post-input').value
+            });
+
+            // Regenerate with adjusted style
+            const input = document.getElementById('post-input').value;
+            const posts = generatePostVariations(input);
+            const adjustedPosts = adjustForFeedback(posts, type);
+            displayPosts(adjustedPosts);
+
+            // Show feedback confirmation
+            alert('Got it: "' + type.replace(/_/g, ' ') + '" — adjusting...');
+        }
+
+        function adjustForFeedback(posts, feedbackType) {
+            return posts.map(function(post) {
+                let adjusted = post.text;
+                switch(feedbackType) {
+                    case 'too_polished':
+                        adjusted = adjusted.replace(/\./g, '').replace(/,/g, ' ').toLowerCase();
+                        break;
+                    case 'need_more_stakes':
+                        adjusted = adjusted + '\n\nand honestly?\ni am terrified it will not work.\nbut doing it anyway.';
+                        break;
+                    case 'too_long':
+                        adjusted = adjusted.split('\n').slice(0, 4).join('\n');
+                        break;
+                    case 'more_vulnerable':
+                        adjusted = adjusted.replace(/\.$/, '?\n\ni do not actually know.');
+                        break;
+                }
+                return { text: adjusted, style: post.style };
+            });
+        }
+
+        function showCustomFeedback() {
+            const el = document.getElementById('custom-feedback');
+            el.classList.toggle('hidden');
+        }
+
+        function submitCustomFeedback() {
+            const input = document.getElementById('custom-feedback-input').value;
+            if (input) {
+                giveFeedback(input);
+                document.getElementById('custom-feedback-input').value = '';
+                document.getElementById('custom-feedback').classList.add('hidden');
+            }
+        }
+
+        // Voice Memory
+        function populateVoiceMemory() {
+            const container = document.getElementById('voice-memory');
+            container.innerHTML = '';
+            AppData.pastPosts.forEach(function(post) {
+                const div = document.createElement('div');
+                div.className = 'p-3 rounded-lg bg-white/50 text-sm border-l-2 border-brand-400';
+                div.innerHTML = '<p class="text-slate-600 line-clamp-2 memory-text"></p>' +
+                    '<div class="mt-2 flex items-center gap-2 text-xs text-slate-400">' +
+                        '<span>' + post.date + '</span>' +
+                        '<span>•</span>' +
+                        '<span class="text-brand-600">' + post.engagement + ' engagement</span>' +
+                    '</div>';
+                div.querySelector('.memory-text').textContent = post.text.substring(0, 100) + '...';
+                container.appendChild(div);
+            });
+        }
+
+        // Suggestions
+        function populateSuggestions() {
+            const container = document.getElementById('all-suggestions');
+            container.innerHTML = '';
+            suggestions.forEach(function(s) {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-xl bg-white/50 hover:bg-brand-50 transition-colors';
+                btn.innerHTML = '<p class="font-medium text-slate-700 suggestion-title"></p>' +
+                    '<p class="text-sm text-slate-500 mt-1 suggestion-desc"></p>';
+                btn.querySelector('.suggestion-title').textContent = s.title;
+                btn.querySelector('.suggestion-desc').textContent = s.desc;
+                btn.onclick = function() { useSuggestion(s.id); };
+                container.appendChild(btn);
+            });
+        }
+
+        function showSuggestions() {
+            document.getElementById('suggestions-modal').classList.remove('hidden');
+        }
+
+        function hideSuggestions() {
+            document.getElementById('suggestions-modal').classList.add('hidden');
+        }
+
+        function useSuggestion(id) {
+            const suggestion = suggestions.find(function(s) { return s.id === id; });
+            if (suggestion) {
+                document.getElementById('post-input').value = suggestion.prompt;
+                hideSuggestions();
+                generatePosts();
+            }
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+                generatePosts();
+            }
+        });
+    </script>
+</body>
+</html>
