@@ -7,7 +7,7 @@
  * Usage:
  *   node generator.mjs                    # Generate all from prospects.csv
  *   node generator.mjs --prospect=acme    # Generate specific prospect only
- *   node generator.mjs --clean            # Clean dist/ folder first
+ *   node generator.mjs --clean            # Clean websites/ folder first
  *   node generator.mjs --template=solar-bloom   # Use specific template
  *
  * Available templates:
@@ -102,6 +102,23 @@ export async function readCSV(filePath) {
     }).filter(p => p.slug); // Filter out entries without slugs
 }
 
+// Copy folder recursively
+async function copyFolder(src, dest) {
+    await fs.mkdir(dest, { recursive: true });
+    const entries = await fs.readdir(src, { withFileTypes: true });
+    
+    for (const entry of entries) {
+        const srcPath = path.join(src, entry.name);
+        const destPath = path.join(dest, entry.name);
+        
+        if (entry.isDirectory()) {
+            await copyFolder(srcPath, destPath);
+        } else {
+            await fs.copyFile(srcPath, destPath);
+        }
+    }
+}
+
 // Generate site from template
 export async function generateSite(prospect, templateName) {
     const templatePath = path.join(__dirname, 'templates', templateName, 'index.html');
@@ -114,12 +131,24 @@ export async function generateSite(prospect, templateName) {
         html = html.replace(regex, value);
     }
 
-    // Write to dist folder
-    const outputDir = path.join(__dirname, 'dist', prospect.slug);
+    // Write to websites folder (for Vercel)
+    const outputDir = path.join(__dirname, 'websites', prospect.slug);
     await fs.mkdir(outputDir, { recursive: true });
 
     const outputPath = path.join(outputDir, 'index.html');
     await fs.writeFile(outputPath, html, 'utf-8');
+
+    // Copy assets folder if it exists
+    const templateAssetsDir = path.join(__dirname, 'templates', templateName, 'assets');
+    const outputAssetsDir = path.join(outputDir, 'assets');
+    
+    try {
+        await fs.access(templateAssetsDir);
+        await copyFolder(templateAssetsDir, outputAssetsDir);
+        console.log(`  → Copied assets folder`);
+    } catch (e) {
+        // Assets folder doesn't exist, skip
+    }
 
     console.log(`✓ Generated: ${prospect.slug}/index.html (${TEMPLATES[templateName].name})`);
     console.log(`  → ${prospect.business_name} in ${prospect.city}, ${prospect.state}`);
@@ -165,21 +194,21 @@ async function generateIndexPage(prospects, templateName) {
 </body>
 </html>`;
 
-    const outputPath = path.join(__dirname, 'dist', 'index.html');
+    const outputPath = path.join(__dirname, 'websites', 'index.html');
     await fs.writeFile(outputPath, html, 'utf-8');
     console.log(`✓ Generated: index.html (navigation page)`);
 }
 
-// Clean dist folder
-async function cleanDist() {
-    const distPath = path.join(__dirname, 'dist');
+// Clean websites folder
+async function cleanWebsites() {
+    const websitesPath = path.join(__dirname, 'websites');
     try {
-        await fs.rm(distPath, { recursive: true });
-        console.log('✓ Cleaned dist/ folder');
+        await fs.rm(websitesPath, { recursive: true });
+        console.log('✓ Cleaned websites/ folder');
     } catch (e) {
         // Folder might not exist
     }
-    await fs.mkdir(distPath, { recursive: true });
+    await fs.mkdir(websitesPath, { recursive: true });
 }
 
 // Main execution
@@ -194,12 +223,12 @@ async function main() {
     console.log(`📋 Template: ${TEMPLATES[templateName].name} - ${TEMPLATES[templateName].description}\n`);
 
     if (clean) {
-        await cleanDist();
+        await cleanWebsites();
     }
 
-    // Ensure dist exists
-    const distPath = path.join(__dirname, 'dist');
-    await fs.mkdir(distPath, { recursive: true });
+    // Ensure websites exists
+    const websitesPath = path.join(__dirname, 'websites');
+    await fs.mkdir(websitesPath, { recursive: true });
 
     // Read prospects
     const csvPath = path.join(__dirname, 'prospects.csv');
@@ -236,11 +265,11 @@ async function main() {
     // Generate index page
     await generateIndexPage(prospects, templateName);
 
-    console.log('\n✅ Done! Sites available in dist/ folder');
+    console.log('\n✅ Done! Sites available in websites/ folder');
     console.log('\nNext steps:');
     console.log('  1. Serve locally: node serve.mjs');
-    console.log('  2. Deploy: npx surge dist/ your-domain.surge.sh');
-    console.log('  3. Or drag dist/ folder to Netlify Drop\n');
+    console.log('  2. Deploy to Vercel: ./deploy-vercel.sh');
+    console.log('  3. Or: vercel --prod\n');
 }
 
 main().catch(console.error);

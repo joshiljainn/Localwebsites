@@ -27,8 +27,8 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer(async (req, res) => {
-    // Serve from dist folder by default
-    let filePath = path.join(__dirname, 'dist', req.url === '/' ? 'index.html' : req.url);
+    // Serve from websites folder by default (Vercel structure)
+    let filePath = path.join(__dirname, 'websites', req.url === '/' ? 'index.html' : req.url);
 
     // If URL doesn't have extension and is not a file, try index.html
     const ext = path.extname(filePath);
