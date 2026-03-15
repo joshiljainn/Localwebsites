@@ -5,3 +5,4 @@ dist/
 temporary screenshots/
 .cache/
 .vercel/
+.vercel
