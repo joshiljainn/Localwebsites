@@ -8,8 +8,16 @@
   ],
   "routes": [
     {
-      "src": "/(.*)",
-      "dest": "/websites/$1"
+      "src": "/",
+      "dest": "/websites/index.html"
+    },
+    {
+      "src": "/([a-zA-Z0-9-]+)/",
+      "dest": "/websites/$1/index.html"
+    },
+    {
+      "src": "/([a-zA-Z0-9-]+)",
+      "dest": "/websites/$1/index.html"
     }
   ]
 }
