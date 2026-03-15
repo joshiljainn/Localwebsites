@@ -8,19 +8,19 @@
   ],
   "routes": [
     {
-      "src": "/",
+      "src": "^/$",
       "dest": "/websites/index.html"
     },
     {
-      "src": "/([a-zA-Z0-9-]+)/assets/(.*)",
+      "src": "^/([a-zA-Z0-9-]+)/assets/(.*)$",
       "dest": "/websites/$1/assets/$2"
     },
     {
-      "src": "/([a-zA-Z0-9-]+)/",
+      "src": "^/([a-zA-Z0-9-]+)/$",
       "dest": "/websites/$1/index.html"
     },
     {
-      "src": "/([a-zA-Z0-9-]+)",
+      "src": "^/([a-zA-Z0-9-]+)$",
       "dest": "/websites/$1/index.html"
     }
   ]
