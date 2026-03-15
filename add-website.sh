@@ -12,10 +12,15 @@ if [ -z "$BUSINESS_NAME" ] || [ -z "$HTML_FILE" ]; then
     exit 1
 fi
 
-# Copy HTML to websites folder
-cp "$HTML_FILE" "websites/${BUSINESS_NAME}.html"
+# Create folder and copy HTML + assets
+mkdir -p "websites/${BUSINESS_NAME}/assets"
+cp "$HTML_FILE" "websites/${BUSINESS_NAME}/index.html"
 
-# Update index.html to include new site
+# Copy assets if they exist (for solfinity template)
+if [ -d "templates/solfinity/assets" ]; then
+    cp templates/solfinity/assets/* "websites/${BUSINESS_NAME}/assets/" 2>/dev/null || true
+fi
+
 echo "✓ Added: $BUSINESS_NAME"
 echo "  URL: /${BUSINESS_NAME}"
 
@@ -24,4 +29,4 @@ vercel deploy --prod --yes
 
 echo ""
 echo "✅ Deployed!"
-echo "   https://local-websites-e9jaym4ou-joshil-jains-projects.vercel.app/${BUSINESS_NAME}"
+echo "   https://local-websites-9lj3iuwzw-joshil-jains-projects.vercel.app/${BUSINESS_NAME}"

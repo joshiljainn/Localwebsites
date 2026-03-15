@@ -19,5 +19,8 @@
       "src": "/([a-zA-Z0-9-]+)",
       "dest": "/websites/$1/index.html"
     }
-  ]
+  ],
+  "github": {
+    "silent": true
+  }
 }
