@@ -1,154 +1,51 @@
-slug,business_name,city,state,primary_color,secondary_color,phone,year_established,reviews_count,avg_savings,notes
-phoenix-solar-pros,Phoenix Solar Pros,Phoenix,AZ,#F59E0B,#0F172A,(602) 555-0101,2018,847,2150,High-value target
-desert-sun-energy,Desert Sun Energy,Tucson,AZ,#F97316,#1E293B,(520) 555-0202,2015,623,1890,
-valley-solar-solutions,Valley Solar Solutions,Mesa,AZ,#F59E0B,#0F172A,(480) 555-0303,2019,412,1950,
-sunrise-solar-co,Sunrise Solar Co,Scottsdale,AZ,#FB923C,#1E293B,(480) 555-0404,2012,1250,2200,VIP prospect
-copper-state-solar,Copper State Solar,Chandler,AZ,#F59E0B,#1E293B,(602) 555-0505,2016,534,1875,
-desert-sun-solar,Desert Sun Solar,Phoenix,AZ,#F97316,#1E293B,(850) 273-2114,2011,73+,1687,Auto-generated
-arizona-solar-solutions,Arizona Solar Solutions,Phoenix,AZ,#FB923C,#0F172A,(850) 500-3113,2012,96+,1874,Auto-generated
-valley-solar-co,Valley Solar Co,Phoenix,AZ,#10B981,#064E3B,(850) 602-5584,2013,119+,2061,Auto-generated
-sunpower-phoenix,SunPower Phoenix,Phoenix,AZ,#06B6D4,#164E63,(850) 481-3513,2014,142+,2248,Auto-generated
-solarmax-arizona,SolarMax Arizona,Phoenix,AZ,#8B5CF6,#2E1065,(850) 313-9285,2015,165+,2435,Auto-generated
-southwest-solar,Southwest Solar,Phoenix,AZ,#EC4899,#831843,(850) 656-3911,2016,188+,2622,Auto-generated
-cactus-solar,Cactus Solar,Phoenix,AZ,#EF4444,#7F1D1D,(850) 847-2276,2017,211+,2809,Auto-generated
-grand-canyon-solar,Grand Canyon Solar,Phoenix,AZ,#84CC16,#14532D,(850) 254-3736,2018,234+,2996,Auto-generated
-sonoran-solar,Sonoran Solar,Phoenix,AZ,#14B8A6,#134E4A,(850) 311-9488,2019,257+,1683,Auto-generated
-az-solar-experts,AZ Solar Experts,Phoenix,AZ,#F59E0B,#0F172A,(850) 519-9071,2020,280+,1870,Auto-generated
-phoenix-energy-solutions,Phoenix Energy Solutions,Phoenix,AZ,#F97316,#1E293B,(850) 427-7451,2021,303+,2057,Auto-generated
-saguaro-solar,Saguaro Solar,Phoenix,AZ,#10B981,#064E3B,(850) 502-4540,2023,349+,2431,Auto-generated
-desert-bloom-energy,Desert Bloom Energy,Phoenix,AZ,#06B6D4,#164E63,(850) 741-1081,2024,372+,2618,Auto-generated
-solar-city-phoenix,Solar City Phoenix,Phoenix,AZ,#8B5CF6,#2E1065,(850) 852-7206,2010,395+,2805,Auto-generated
-sun-valley-solar,Sun Valley Solar,Phoenix,AZ,#EC4899,#831843,(850) 474-8581,2011,418+,2992,Auto-generated
-arizona-clean-energy,Arizona Clean Energy,Phoenix,AZ,#EF4444,#7F1D1D,(850) 586-9816,2012,441+,1679,Auto-generated
-red-rock-solar,Red Rock Solar,Phoenix,AZ,#84CC16,#14532D,(850) 110-5172,2013,464+,1866,Auto-generated
-phoenix-green-power,Phoenix Green Power,Phoenix,AZ,#14B8A6,#134E4A,(850) 367-9977,2014,487+,2053,Auto-generated
-sunrise-solar-az,Sunrise Solar AZ,Phoenix,AZ,#F59E0B,#0F172A,(850) 499-5551,2015,510+,2240,Auto-generated
-desert-sky-solar,Desert Sky Solar,Phoenix,AZ,#F97316,#1E293B,(850) 218-9986,2016,533+,2427,Auto-generated
-oasis-solar,Oasis Solar,Phoenix,AZ,#FB923C,#0F172A,(850) 505-2834,2017,56+,2614,Auto-generated
-solar-innovations-az,Solar Innovations AZ,Phoenix,AZ,#10B981,#064E3B,(850) 574-6617,2018,79+,2801,Auto-generated
-titan-solar-phoenix,Titan Solar Phoenix,Phoenix,AZ,#06B6D4,#164E63,(850) 788-8527,2019,102+,2988,Auto-generated
-solar-source-arizona,Solar Source Arizona,Phoenix,AZ,#8B5CF6,#2E1065,(850) 519-5095,2020,125+,1675,Auto-generated
-power-up-solar,Power Up Solar,Phoenix,AZ,#EC4899,#831843,(850) 496-8742,2021,148+,1862,Auto-generated
-eco-solar-phoenix,Eco Solar Phoenix,Phoenix,AZ,#EF4444,#7F1D1D,(850) 322-6643,2022,171+,2049,Auto-generated
-nextgen-solar-az,NextGen Solar AZ,Phoenix,AZ,#84CC16,#14532D,(850) 112-5712,2023,194+,2236,Auto-generated
-solar-dynamics,Solar Dynamics,Phoenix,AZ,#14B8A6,#134E4A,(850) 706-7147,2024,217+,2423,Auto-generated
-brightsun-arizona,BrightSun Arizona,Phoenix,AZ,#F59E0B,#0F172A,(850) 662-1741,2010,240+,2610,Auto-generated
-clear-sky-solar,Clear Sky Solar,Phoenix,AZ,#F97316,#1E293B,(850) 743-8998,2011,263+,2797,Auto-generated
-solarwise-phoenix,SolarWise Phoenix,Phoenix,AZ,#FB923C,#0F172A,(850) 369-7790,2012,286+,2984,Auto-generated
-energy-independence-az,Energy Independence AZ,Phoenix,AZ,#10B981,#064E3B,(850) 799-1759,2013,309+,1671,Auto-generated
-solar-revolution,Solar Revolution,Phoenix,AZ,#06B6D4,#164E63,(850) 658-5502,2014,332+,1858,Auto-generated
-pure-power-solar,Pure Power Solar,Phoenix,AZ,#8B5CF6,#2E1065,(850) 556-7605,2015,355+,2045,Auto-generated
-solarnation-arizona,SolarNation Arizona,Phoenix,AZ,#EC4899,#831843,(850) 387-8286,2016,378+,2232,Auto-generated
-sunfirst-solar,SunFirst Solar,Phoenix,AZ,#EF4444,#7F1D1D,(850) 603-7209,2017,401+,2419,Auto-generated
-solartech-phoenix,SolarTech Phoenix,Phoenix,AZ,#84CC16,#14532D,(850) 251-1404,2018,424+,2606,Auto-generated
-greenlife-solar-az,GreenLife Solar AZ,Phoenix,AZ,#14B8A6,#134E4A,(850) 413-9021,2019,447+,2793,Auto-generated
-phoenix-solar-pros-1,Phoenix Solar Pros 1,Phoenix,AZ,#F59E0B,#0F172A,(850) 103-2660,2020,470+,2980,Auto-generated
-desert-sun-solar-1,Desert Sun Solar 1,Phoenix,AZ,#F97316,#1E293B,(850) 279-9051,2021,493+,1667,Auto-generated
-arizona-solar-solutions-1,Arizona Solar Solutions 1,Phoenix,AZ,#FB923C,#0F172A,(850) 357-9036,2022,516+,1854,Auto-generated
-valley-solar-co-1,Valley Solar Co 1,Phoenix,AZ,#10B981,#064E3B,(850) 292-5472,2023,539+,2041,Auto-generated
-sunpower-phoenix-1,SunPower Phoenix 1,Phoenix,AZ,#06B6D4,#164E63,(850) 533-8407,2024,62+,2228,Auto-generated
-solarmax-arizona-1,SolarMax Arizona 1,Phoenix,AZ,#8B5CF6,#2E1065,(850) 796-3656,2010,85+,2415,Auto-generated
-southwest-solar-1,Southwest Solar 1,Phoenix,AZ,#EC4899,#831843,(850) 668-2785,2011,108+,2602,Auto-generated
-cactus-solar-1,Cactus Solar 1,Phoenix,AZ,#EF4444,#7F1D1D,(850) 553-7458,2012,131+,2789,Auto-generated
-grand-canyon-solar-1,Grand Canyon Solar 1,Phoenix,AZ,#84CC16,#14532D,(850) 697-9418,2013,154+,2976,Auto-generated
-sonoran-solar-1,Sonoran Solar 1,Phoenix,AZ,#14B8A6,#134E4A,(850) 198-1956,2014,177+,1663,Auto-generated
-vegas-solar-pros,Vegas Solar Pros,Las Vegas,NV,#F59E0B,#0F172A,(891) 202-6589,2010,50+,1500,Auto-generated
-desert-solar-lv,Desert Solar LV,Las Vegas,NV,#F97316,#1E293B,(891) 408-3142,2011,73+,1687,Auto-generated
-sin-city-solar,Sin City Solar,Las Vegas,NV,#FB923C,#0F172A,(891) 410-6623,2012,96+,1874,Auto-generated
-nevada-solar-solutions,Nevada Solar Solutions,Las Vegas,NV,#10B981,#064E3B,(891) 256-4776,2013,119+,2061,Auto-generated
-solarmax-vegas,SolarMax Vegas,Las Vegas,NV,#06B6D4,#164E63,(891) 645-9565,2014,142+,2248,Auto-generated
-sunpower-las-vegas,SunPower Las Vegas,Las Vegas,NV,#8B5CF6,#2E1065,(891) 350-5719,2015,165+,2435,Auto-generated
-mojave-solar,Mojave Solar,Las Vegas,NV,#EC4899,#831843,(891) 658-6706,2016,188+,2622,Auto-generated
-las-vegas-energy-co,Las Vegas Energy Co,Las Vegas,NV,#EF4444,#7F1D1D,(891) 894-7538,2017,211+,2809,Auto-generated
-strip-solar,Strip Solar,Las Vegas,NV,#84CC16,#14532D,(891) 316-7463,2018,234+,2996,Auto-generated
-valley-solar-nv,Valley Solar NV,Las Vegas,NV,#14B8A6,#134E4A,(891) 623-5923,2019,257+,1683,Auto-generated
-solar-source-vegas,Solar Source Vegas,Las Vegas,NV,#F59E0B,#0F172A,(891) 125-9477,2020,280+,1870,Auto-generated
-neon-solar,Neon Solar,Las Vegas,NV,#F97316,#1E293B,(891) 360-7339,2021,303+,2057,Auto-generated
-las-vegas-clean-energy,Las Vegas Clean Energy,Las Vegas,NV,#FB923C,#0F172A,(891) 718-2257,2022,326+,2244,Auto-generated
-solar-nation-lv,Solar Nation LV,Las Vegas,NV,#10B981,#064E3B,(891) 843-3443,2023,349+,2431,Auto-generated
-vegas-green-power,Vegas Green Power,Las Vegas,NV,#06B6D4,#164E63,(891) 184-5049,2024,372+,2618,Auto-generated
-power-solar-nv,Power Solar NV,Las Vegas,NV,#8B5CF6,#2E1065,(891) 139-4189,2010,395+,2805,Auto-generated
-sunfirst-vegas,SunFirst Vegas,Las Vegas,NV,#EC4899,#831843,(891) 839-4092,2011,418+,2992,Auto-generated
-solartech-las-vegas,SolarTech Las Vegas,Las Vegas,NV,#EF4444,#7F1D1D,(891) 345-6370,2012,441+,1679,Auto-generated
-energy-independence-nv,Energy Independence NV,Las Vegas,NV,#84CC16,#14532D,(891) 394-1776,2013,464+,1866,Auto-generated
-vegas-solar-pros-1,Vegas Solar Pros 1,Las Vegas,NV,#14B8A6,#134E4A,(891) 192-7887,2014,487+,2053,Auto-generated
-desert-solar-lv-1,Desert Solar LV 1,Las Vegas,NV,#F59E0B,#0F172A,(891) 732-2426,2015,510+,2240,Auto-generated
-sin-city-solar-1,Sin City Solar 1,Las Vegas,NV,#F97316,#1E293B,(891) 143-7056,2016,533+,2427,Auto-generated
-nevada-solar-solutions-1,Nevada Solar Solutions 1,Las Vegas,NV,#FB923C,#0F172A,(891) 348-2283,2017,56+,2614,Auto-generated
-solarmax-vegas-1,SolarMax Vegas 1,Las Vegas,NV,#10B981,#064E3B,(891) 513-2686,2018,79+,2801,Auto-generated
-sunpower-las-vegas-1,SunPower Las Vegas 1,Las Vegas,NV,#06B6D4,#164E63,(891) 337-6320,2019,102+,2988,Auto-generated
-mojave-solar-1,Mojave Solar 1,Las Vegas,NV,#8B5CF6,#2E1065,(891) 353-9759,2020,125+,1675,Auto-generated
-las-vegas-energy-co-1,Las Vegas Energy Co 1,Las Vegas,NV,#EC4899,#831843,(891) 114-2642,2021,148+,1862,Auto-generated
-strip-solar-1,Strip Solar 1,Las Vegas,NV,#EF4444,#7F1D1D,(891) 349-3511,2022,171+,2049,Auto-generated
-valley-solar-nv-1,Valley Solar NV 1,Las Vegas,NV,#84CC16,#14532D,(891) 601-3108,2023,194+,2236,Auto-generated
-solar-source-vegas-1,Solar Source Vegas 1,Las Vegas,NV,#14B8A6,#134E4A,(891) 323-9574,2024,217+,2423,Auto-generated
-neon-solar-1,Neon Solar 1,Las Vegas,NV,#F59E0B,#0F172A,(891) 177-3046,2010,240+,2610,Auto-generated
-las-vegas-clean-energy-1,Las Vegas Clean Energy 1,Las Vegas,NV,#F97316,#1E293B,(891) 379-4097,2011,263+,2797,Auto-generated
-solar-nation-lv-1,Solar Nation LV 1,Las Vegas,NV,#FB923C,#0F172A,(891) 250-8043,2012,286+,2984,Auto-generated
-vegas-green-power-1,Vegas Green Power 1,Las Vegas,NV,#10B981,#064E3B,(891) 491-4699,2013,309+,1671,Auto-generated
-power-solar-nv-1,Power Solar NV 1,Las Vegas,NV,#06B6D4,#164E63,(891) 242-4492,2014,332+,1858,Auto-generated
-sunfirst-vegas-1,SunFirst Vegas 1,Las Vegas,NV,#8B5CF6,#2E1065,(891) 525-2517,2015,355+,2045,Auto-generated
-solartech-las-vegas-1,SolarTech Las Vegas 1,Las Vegas,NV,#EC4899,#831843,(891) 677-4274,2016,378+,2232,Auto-generated
-energy-independence-nv-1,Energy Independence NV 1,Las Vegas,NV,#EF4444,#7F1D1D,(891) 139-3905,2017,401+,2419,Auto-generated
-vegas-solar-pros-2,Vegas Solar Pros 2,Las Vegas,NV,#84CC16,#14532D,(891) 365-7274,2018,424+,2606,Auto-generated
-desert-solar-lv-2,Desert Solar LV 2,Las Vegas,NV,#14B8A6,#134E4A,(891) 253-6514,2019,447+,2793,Auto-generated
-san-diego-solar,San Diego Solar,San Diego,CA,#F59E0B,#0F172A,(921) 380-5146,2010,50+,1500,Auto-generated
-socal-solar-pros,SoCal Solar Pros,San Diego,CA,#F97316,#1E293B,(921) 139-6407,2011,73+,1687,Auto-generated
-pacific-solar-sd,Pacific Solar SD,San Diego,CA,#FB923C,#0F172A,(921) 885-7814,2012,96+,1874,Auto-generated
-coastal-solar,Coastal Solar,San Diego,CA,#10B981,#064E3B,(921) 473-4968,2013,119+,2061,Auto-generated
-solarmax-san-diego,SolarMax San Diego,San Diego,CA,#06B6D4,#164E63,(921) 632-8251,2014,142+,2248,Auto-generated
-sunpower-sd,SunPower SD,San Diego,CA,#8B5CF6,#2E1065,(921) 523-1719,2015,165+,2435,Auto-generated
-mission-solar,Mission Solar,San Diego,CA,#EC4899,#831843,(921) 103-7165,2016,188+,2622,Auto-generated
-san-diego-energy-co,San Diego Energy Co,San Diego,CA,#EF4444,#7F1D1D,(921) 661-6740,2017,211+,2809,Auto-generated
-solar-source-sd,Solar Source SD,San Diego,CA,#84CC16,#14532D,(921) 676-3692,2018,234+,2996,Auto-generated
-cali-solar-solutions,Cali Solar Solutions,San Diego,CA,#14B8A6,#134E4A,(921) 562-9986,2019,257+,1683,Auto-generated
-sd-solar-experts,SD Solar Experts,San Diego,CA,#F59E0B,#0F172A,(921) 731-6302,2020,280+,1870,Auto-generated
-harbor-solar,Harbor Solar,San Diego,CA,#F97316,#1E293B,(921) 550-1692,2021,303+,2057,Auto-generated
-solar-innovations-sd,Solar Innovations SD,San Diego,CA,#FB923C,#0F172A,(921) 360-7483,2022,326+,2244,Auto-generated
-san-diego-green-power,San Diego Green Power,San Diego,CA,#10B981,#064E3B,(921) 796-7485,2023,349+,2431,Auto-generated
-sun-valley-sd,Sun Valley SD,San Diego,CA,#06B6D4,#164E63,(921) 479-7796,2024,372+,2618,Auto-generated
-solartech-sd,SolarTech SD,San Diego,CA,#8B5CF6,#2E1065,(921) 301-6372,2010,395+,2805,Auto-generated
-energy-independence-sd,Energy Independence SD,San Diego,CA,#EC4899,#831843,(921) 558-3900,2011,418+,2992,Auto-generated
-north-county-solar,North County Solar,San Diego,CA,#EF4444,#7F1D1D,(921) 114-3302,2012,441+,1679,Auto-generated
-solar-nation-san-diego,Solar Nation San Diego,San Diego,CA,#84CC16,#14532D,(921) 856-4099,2013,464+,1866,Auto-generated
-san-diego-solar-1,San Diego Solar 1,San Diego,CA,#14B8A6,#134E4A,(921) 268-6584,2014,487+,2053,Auto-generated
-socal-solar-pros-1,SoCal Solar Pros 1,San Diego,CA,#F59E0B,#0F172A,(921) 772-2863,2015,510+,2240,Auto-generated
-pacific-solar-sd-1,Pacific Solar SD 1,San Diego,CA,#F97316,#1E293B,(921) 772-1020,2016,533+,2427,Auto-generated
-coastal-solar-1,Coastal Solar 1,San Diego,CA,#FB923C,#0F172A,(921) 240-6200,2017,56+,2614,Auto-generated
-solarmax-san-diego-1,SolarMax San Diego 1,San Diego,CA,#10B981,#064E3B,(921) 181-7979,2018,79+,2801,Auto-generated
-sunpower-sd-1,SunPower SD 1,San Diego,CA,#06B6D4,#164E63,(921) 887-4203,2019,102+,2988,Auto-generated
-mission-solar-1,Mission Solar 1,San Diego,CA,#8B5CF6,#2E1065,(921) 619-3839,2020,125+,1675,Auto-generated
-san-diego-energy-co-1,San Diego Energy Co 1,San Diego,CA,#EC4899,#831843,(921) 522-6625,2021,148+,1862,Auto-generated
-solar-source-sd-1,Solar Source SD 1,San Diego,CA,#EF4444,#7F1D1D,(921) 641-4336,2022,171+,2049,Auto-generated
-cali-solar-solutions-1,Cali Solar Solutions 1,San Diego,CA,#84CC16,#14532D,(921) 458-7853,2023,194+,2236,Auto-generated
-sd-solar-experts-1,SD Solar Experts 1,San Diego,CA,#14B8A6,#134E4A,(921) 822-5548,2024,217+,2423,Auto-generated
-harbor-solar-1,Harbor Solar 1,San Diego,CA,#F59E0B,#0F172A,(921) 247-9923,2010,240+,2610,Auto-generated
-solar-innovations-sd-1,Solar Innovations SD 1,San Diego,CA,#F97316,#1E293B,(921) 379-6297,2011,263+,2797,Auto-generated
-san-diego-green-power-1,San Diego Green Power 1,San Diego,CA,#FB923C,#0F172A,(921) 147-1758,2012,286+,2984,Auto-generated
-sun-valley-sd-1,Sun Valley SD 1,San Diego,CA,#10B981,#064E3B,(921) 342-2878,2013,309+,1671,Auto-generated
-solartech-sd-1,SolarTech SD 1,San Diego,CA,#06B6D4,#164E63,(921) 377-3554,2014,332+,1858,Auto-generated
-denver-solar-pros,Denver Solar Pros,Denver,CO,#F59E0B,#0F172A,(802) 464-9657,2010,50+,1500,Auto-generated
-mile-high-solar,Mile High Solar,Denver,CO,#F97316,#1E293B,(802) 411-9737,2011,73+,1687,Auto-generated
-colorado-solar-solutions,Colorado Solar Solutions,Denver,CO,#FB923C,#0F172A,(802) 379-4736,2012,96+,1874,Auto-generated
-rocky-mountain-solar,Rocky Mountain Solar,Denver,CO,#10B981,#064E3B,(802) 864-6942,2013,119+,2061,Auto-generated
-solarmax-denver,SolarMax Denver,Denver,CO,#06B6D4,#164E63,(802) 175-5411,2014,142+,2248,Auto-generated
-sunpower-denver,SunPower Denver,Denver,CO,#8B5CF6,#2E1065,(802) 443-6703,2015,165+,2435,Auto-generated
-front-range-solar,Front Range Solar,Denver,CO,#EC4899,#831843,(802) 270-8139,2016,188+,2622,Auto-generated
-denver-energy-co,Denver Energy Co,Denver,CO,#EF4444,#7F1D1D,(802) 595-8680,2017,211+,2809,Auto-generated
-solar-source-denver,Solar Source Denver,Denver,CO,#84CC16,#14532D,(802) 686-9664,2018,234+,2996,Auto-generated
-colorado-clean-energy,Colorado Clean Energy,Denver,CO,#14B8A6,#134E4A,(802) 400-5496,2019,257+,1683,Auto-generated
-denver-solar-company,Denver Solar Company,Denver,CO,#F59E0B,#0F172A,(802) 248-4484,2020,280+,1870,Auto-generated
-peak-solar,Peak Solar,Denver,CO,#F97316,#1E293B,(802) 206-9307,2021,303+,2057,Auto-generated
-solar-innovations-denver,Solar Innovations Denver,Denver,CO,#FB923C,#0F172A,(802) 758-6359,2022,326+,2244,Auto-generated
-denver-green-power,Denver Green Power,Denver,CO,#10B981,#064E3B,(802) 431-9388,2023,349+,2431,Auto-generated
-sun-valley-denver,Sun Valley Denver,Denver,CO,#06B6D4,#164E63,(802) 852-1239,2024,372+,2618,Auto-generated
-solartech-denver,SolarTech Denver,Denver,CO,#8B5CF6,#2E1065,(802) 254-4911,2010,395+,2805,Auto-generated
-energy-independence-denver,Energy Independence Denver,Denver,CO,#EC4899,#831843,(802) 424-5733,2011,418+,2992,Auto-generated
-solar-nation-colorado,Solar Nation Colorado,Denver,CO,#EF4444,#7F1D1D,(802) 160-2840,2012,441+,1679,Auto-generated
-5280-solar,5280 Solar,Denver,CO,#84CC16,#14532D,(802) 299-6404,2013,464+,1866,Auto-generated
-denver-solar-pros-1,Denver Solar Pros 1,Denver,CO,#14B8A6,#134E4A,(802) 286-7416,2014,487+,2053,Auto-generated
-mile-high-solar-1,Mile High Solar 1,Denver,CO,#F59E0B,#0F172A,(802) 575-8984,2015,510+,2240,Auto-generated
-colorado-solar-solutions-1,Colorado Solar Solutions 1,Denver,CO,#F97316,#1E293B,(802) 128-2238,2016,533+,2427,Auto-generated
-rocky-mountain-solar-1,Rocky Mountain Solar 1,Denver,CO,#FB923C,#0F172A,(802) 703-5059,2017,56+,2614,Auto-generated
-solarmax-denver-1,SolarMax Denver 1,Denver,CO,#10B981,#064E3B,(802) 549-6252,2018,79+,2801,Auto-generated
-sunpower-denver-1,SunPower Denver 1,Denver,CO,#06B6D4,#164E63,(802) 492-1833,2019,102+,2988,Auto-generated
+slug,business_name,city,state,niche,phone,website,email,instagram,facebook,primary_color,secondary_color,year_established,reviews_count,avg_savings,notes,outreach_status,generated_site_url
+"sun-solar","Sun Solar","Phoenix","AZ","solar","(535) 696-1525","","","","","#F59E0B","#1E293B","2010","371","2773","Generated lead","pending",""
+"solar-solar-solutions","Solar Solar Solutions","Phoenix","AZ","solar","(822) 819-1814","","","","","#F59E0B","#1E293B","2014","435","3472","Generated lead","pending",""
+"sunrise-solar-co","Sunrise Solar Co","Phoenix","AZ","solar","(655) 831-5001","","","","","#F59E0B","#1E293B","2016","303","3410","Generated lead","pending",""
+"desert-energy","Desert Energy","Phoenix","AZ","solar","(508) 676-6909","","","","","#F59E0B","#1E293B","2015","131","3431","Generated lead","pending",""
+"valley-power","Valley Power","Phoenix","AZ","solar","(845) 846-1216","","","","","#F59E0B","#1E293B","2020","374","2684","Generated lead","pending",""
+"power-systems","Power Systems","Phoenix","AZ","solar","(832) 507-3797","","","","","#F59E0B","#1E293B","2022","530","2257","Generated lead","pending",""
+"energy-installers","Energy Installers","Phoenix","AZ","solar","(500) 731-3859","","","","","#F59E0B","#1E293B","2011","468","2560","Generated lead","pending",""
+"green-pros","Green Pros","Phoenix","AZ","solar","(660) 691-4088","","","","","#F59E0B","#1E293B","2021","145","2432","Generated lead","pending",""
+"eco-solar","Eco Solar","Phoenix","AZ","solar","(599) 504-4278","","","","","#F59E0B","#1E293B","2021","385","1653","Generated lead","pending",""
+"bright-solar-solutions","Bright Solar Solutions","Phoenix","AZ","solar","(548) 771-4225","","","","","#F59E0B","#1E293B","2018","208","2365","Generated lead","pending",""
+"sun-solar-co","Sun Solar Co","Phoenix","AZ","solar","(629) 564-8532","","","","","#F59E0B","#1E293B","2023","375","2074","Generated lead","pending",""
+"solar-energy","Solar Energy","Phoenix","AZ","solar","(704) 636-9585","","","","","#F59E0B","#1E293B","2020","101","3184","Generated lead","pending",""
+"sunrise-power","Sunrise Power","Phoenix","AZ","solar","(850) 609-2804","","","","","#F59E0B","#1E293B","2022","442","1768","Generated lead","pending",""
+"desert-systems","Desert Systems","Phoenix","AZ","solar","(777) 710-8711","","","","","#F59E0B","#1E293B","2020","261","2281","Generated lead","pending",""
+"valley-installers","Valley Installers","Phoenix","AZ","solar","(595) 734-3193","","","","","#F59E0B","#1E293B","2016","382","2224","Generated lead","pending",""
+"power-pros","Power Pros","Phoenix","AZ","solar","(871) 605-7629","","","","","#F59E0B","#1E293B","2020","193","1619","Generated lead","pending",""
+"energy-solar","Energy Solar","Phoenix","AZ","solar","(892) 793-4735","","","","","#F59E0B","#1E293B","2010","200","2624","Generated lead","pending",""
+"green-solar-solutions","Green Solar Solutions","Phoenix","AZ","solar","(899) 685-7806","","","","","#F59E0B","#1E293B","2017","514","2776","Generated lead","pending",""
+"eco-solar-co","Eco Solar Co","Phoenix","AZ","solar","(574) 825-3747","","","","","#F59E0B","#1E293B","2022","544","1672","Generated lead","pending",""
+"bright-energy","Bright Energy","Phoenix","AZ","solar","(586) 517-4000","","","","","#F59E0B","#1E293B","2015","305","1637","Generated lead","pending",""
+"sun-power","Sun Power","Phoenix","AZ","solar","(574) 520-7315","","","","","#F59E0B","#1E293B","2017","210","2891","Generated lead","pending",""
+"solar-systems","Solar Systems","Phoenix","AZ","solar","(835) 845-1712","","","","","#F59E0B","#1E293B","2015","282","2663","Generated lead","pending",""
+"sunrise-installers","Sunrise Installers","Phoenix","AZ","solar","(658) 519-2243","","","","","#F59E0B","#1E293B","2011","222","3190","Generated lead","pending",""
+"desert-pros","Desert Pros","Phoenix","AZ","solar","(829) 806-1586","","","","","#F59E0B","#1E293B","2013","120","1991","Generated lead","pending",""
+"valley-solar","Valley Solar","Phoenix","AZ","solar","(836) 528-6653","","","","","#F59E0B","#1E293B","2019","417","1588","Generated lead","pending",""
+"power-solar-solutions","Power Solar Solutions","Phoenix","AZ","solar","(766) 861-1764","","","","","#F59E0B","#1E293B","2017","75","2925","Generated lead","pending",""
+"energy-solar-co","Energy Solar Co","Phoenix","AZ","solar","(729) 509-5109","","","","","#F59E0B","#1E293B","2023","94","2840","Generated lead","pending",""
+"green-energy","Green Energy","Phoenix","AZ","solar","(518) 514-7580","","","","","#F59E0B","#1E293B","2019","113","2424","Generated lead","pending",""
+"eco-power","Eco Power","Phoenix","AZ","solar","(836) 725-7791","","","","","#F59E0B","#1E293B","2021","303","1541","Generated lead","pending",""
+"bright-systems","Bright Systems","Phoenix","AZ","solar","(526) 843-2558","","","","","#F59E0B","#1E293B","2015","82","1750","Generated lead","pending",""
+"sun-installers","Sun Installers","Phoenix","AZ","solar","(581) 810-5736","","","","","#F59E0B","#1E293B","2019","481","2826","Generated lead","pending",""
+"solar-pros","Solar Pros","Phoenix","AZ","solar","(712) 553-9527","","","","","#F59E0B","#1E293B","2018","242","2240","Generated lead","pending",""
+"sunrise-solar","Sunrise Solar","Phoenix","AZ","solar","(811) 558-2649","","","","","#F59E0B","#1E293B","2011","79","1931","Generated lead","pending",""
+"desert-solar-solutions","Desert Solar Solutions","Phoenix","AZ","solar","(709) 623-9042","","","","","#F59E0B","#1E293B","2012","55","3452","Generated lead","pending",""
+"valley-solar-co","Valley Solar Co","Phoenix","AZ","solar","(721) 543-2631","","","","","#F59E0B","#1E293B","2018","133","2276","Generated lead","pending",""
+"power-energy","Power Energy","Phoenix","AZ","solar","(506) 519-1440","","","","","#F59E0B","#1E293B","2011","445","3352","Generated lead","pending",""
+"energy-power","Energy Power","Phoenix","AZ","solar","(791) 820-3086","","","","","#F59E0B","#1E293B","2022","245","3373","Generated lead","pending",""
+"green-systems","Green Systems","Phoenix","AZ","solar","(636) 570-9944","","","","","#F59E0B","#1E293B","2011","468","2471","Generated lead","pending",""
+"eco-installers","Eco Installers","Phoenix","AZ","solar","(815) 629-3482","","","","","#F59E0B","#1E293B","2022","449","2659","Generated lead","pending",""
+"bright-pros","Bright Pros","Phoenix","AZ","solar","(850) 560-4684","","","","","#F59E0B","#1E293B","2019","330","2164","Generated lead","pending",""
+"sun-solar","Sun Solar","Phoenix","AZ","solar","(522) 877-5070","","","","","#F59E0B","#1E293B","2012","507","3283","Generated lead","pending",""
+"solar-solar-solutions","Solar Solar Solutions","Phoenix","AZ","solar","(504) 872-4804","","","","","#F59E0B","#1E293B","2013","477","2815","Generated lead","pending",""
+"sunrise-solar-co","Sunrise Solar Co","Phoenix","AZ","solar","(855) 812-9617","","","","","#F59E0B","#1E293B","2013","302","3188","Generated lead","pending",""
+"desert-energy","Desert Energy","Phoenix","AZ","solar","(767) 644-3132","","","","","#F59E0B","#1E293B","2021","529","2455","Generated lead","pending",""
+"valley-power","Valley Power","Phoenix","AZ","solar","(704) 535-9476","","","","","#F59E0B","#1E293B","2013","250","1879","Generated lead","pending",""
+"power-systems","Power Systems","Phoenix","AZ","solar","(786) 569-2359","","","","","#F59E0B","#1E293B","2010","285","3313","Generated lead","pending",""
+"energy-installers","Energy Installers","Phoenix","AZ","solar","(561) 534-8783","","","","","#F59E0B","#1E293B","2023","357","3013","Generated lead","pending",""
+"green-pros","Green Pros","Phoenix","AZ","solar","(710) 722-3889","","","","","#F59E0B","#1E293B","2015","355","3303","Generated lead","pending",""
+"eco-solar","Eco Solar","Phoenix","AZ","solar","(567) 774-9287","","","","","#F59E0B","#1E293B","2016","142","2759","Generated lead","pending",""
+"bright-solar-solutions","Bright Solar Solutions","Phoenix","AZ","solar","(625) 659-9254","","","","","#F59E0B","#1E293B","2014","105","2067","Generated lead","pending",""
